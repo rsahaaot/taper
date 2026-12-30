@@ -1,0 +1,894 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,stmaryrd}
+\usepackage{booktabs,array,float}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+\urlstyle{rm}
+\newcommand{\taper}{\textsc{Taper}}
+\newcommand{\bench}{\textsc{Taper}-Bench}
+\newcommand{\den}[1]{\llbracket #1\rrbracket}
+\newcommand{\dn}[1]{{\downarrow}#1}
+\newcommand{\anc}{\mathrm{anc}^{*}}
+\newcommand{\live}{\mathsf{live}}
+\newcommand{\rd}{\mathsf{rd}}
+\newcommand{\wrt}{\mathsf{wr}}
+\newcommand{\svc}{\mathsf{svc}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\thelemma}{S\arabic{lemma}}
+\renewcommand{\thecorollary}{S\arabic{corollary}}
+\renewcommand{\theproposition}{S\arabic{proposition}}
+\renewcommand{\theremark}{S\arabic{remark}}
+\renewcommand{\thedefinition}{S\arabic{definition}}
+\setlength{\tabcolsep}{6pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\title{Supplementary Material for TAPER: Transitive Authority Enforcement for Coding Agents with Lineage-Epoch Revocation}
+\titlerunning{Supplementary Material for TAPER}
+\author{Rahul Saha\inst{1,2}\orcidID{0000-0003-3921-9512} \and
+Gulshan Kumar\inst{1,2}\orcidID{0000-0003-0026-149X} \and
+Mauro Conti\inst{2,3}\orcidID{0000-0002-3612-1934}}
+\authorrunning{R. Saha et al.}
+\institute{School of Computer Science and Engineering, Lovely Professional University, Phagwara, Punjab, India \and
+Department of Mathematics, University of Padova, Padua, Italy \and
+School of Science and Technology, \"Orebro University, \"Orebro, Sweden
+% Add e-mail addresses here
+}
+\maketitle
+
+\section{Scope of this Document}
+This document extends the paper and does not repeat it. Definitions, notation, assumptions A1 to A3, and the events W1 to W4 are those of the paper. Labels with the prefix S belong to this document. All other numbers refer to the paper. Table~\ref{tab:map} links each part of the paper to its extension.
+
+\begin{table}[H]
+\centering
+\caption{Extensions of the paper.}
+\label{tab:map}
+\small
+\begin{tabular}{@{}L{.34\textwidth}L{.48\textwidth}l@{}}
+\toprule
+Part of the paper & Extension & Section\\
+\midrule
+Lemmas 1 and 2, attenuation & Exact characterization, independence of the delegation order, complexity & \ref{sec:grants}\\
+Theorem 1, interface gate & Complexity for calls with a time limit & \ref{sec:nec}\\
+Theorem 2, static monitors & Monitors with history, minimum context & \ref{sec:nec}\\
+Theorems 4 to 6, service effects & Transition system with an inductive invariant & \ref{sec:inv}\\
+Theorem 5, revocation cost & Bounded counters, break-even point & \ref{sec:epoch}\\
+Lemmas 3 and 4, Theorem 7 & Correctness of the mount plan, access paths & \ref{sec:local}\\
+Corollary 1 & Complete proof & \ref{sec:local}\\
+Appendix B, model checking & Correspondence with the code, state counts & \ref{sec:tla}\\
+Table 2, ablation & All 32 combinations, launch cost & \ref{sec:abl}\\
+Sections 7.3 to 7.6 & Statistics and results per item & \ref{sec:res}\\
+Code and data & Environment, commands, digests & \ref{sec:rep}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Algebra of Grants}
+\label{sec:grants}
+This section shows that attenuation is exact for all requests that the registry accepts. The paper proves only the inclusion $\den{g\sqcap r}\subseteq\den{g}\cap\den{r}$.
+
+\begin{definition}[Well-formed grant, admissible request]
+A grant $g=(R,W,F,V)$ is \emph{well-formed} if $R$, $W$, and $F$ are antichains under $\preceq$ and each $f\in F$ lies strictly below some $w\in W$. A well-formed request $r=(R_r,W_r,F_r,V_r)$ is \emph{admissible} for $g$ if
+\[
+R_r\subseteq\dn{(R\cup W)},\qquad W_r\subseteq\dn{W}\setminus\dn{F},\qquad V_r\subseteq V.
+\]
+\end{definition}
+The parser of the prototype (\texttt{Grant.parse}) rejects a grant that is not well-formed. The registry (\texttt{Registry.create}) rejects a request that is not admissible. A rejected request creates no domain.
+
+\begin{lemma}[Canonical form]
+\label{lem:canon}
+For every finite $A\subseteq\mathcal{P}$ the set $\max A$ of its $\preceq$-maximal elements is the only antichain $B$ with $\dn{B}=\dn{A}$.
+\end{lemma}
+\begin{proof}
+Each $p\in A$ lies below a maximal element, because $A$ is finite. Hence $\dn{\max A}=\dn{A}$. Let $B$ be an antichain with $\dn{B}=\dn{A}$. For $b\in B$ there is $a\in\max A$ with $b\preceq a$, and for $a$ there is $b'\in B$ with $a\preceq b'$. Then $b\preceq b'$, so $b=b'=a$. This gives $B\subseteq\max A$. The converse inclusion follows by symmetry.\qed
+\end{proof}
+
+\begin{proposition}[Semilattice]
+\label{prop:semi}
+Let $A\wedge B=\max(A\sqcap B)$ for antichains $A$ and $B$. The operation $\wedge$ is commutative, associative, and idempotent.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:canon}, the map $A\mapsto\dn{A}$ is injective on antichains. Lemma~1 turns the operation into the intersection $\dn{A}\cap\dn{B}$, and the three laws hold for intersections.\qed
+\end{proof}
+
+\begin{theorem}[Exact attenuation]
+\label{thm:exact}
+Let $g$ be well-formed and let $r$ be admissible for $g$. Then $g\sqcap r$ is well-formed after reduction to maximal elements, and
+\[
+\den{g\sqcap r}=\den{g}\cap\den{r}.
+\]
+The equality can fail for a request that is not admissible.
+\end{theorem}
+\begin{proof}
+Let $W'=W\sqcap W_r$ and let $F'=(F\cup F_r)\cap C$.
+
+\emph{Reads.} Lemma~1 gives $\dn{\bigl(((R\cup W)\sqcap R_r)\cup W'\bigr)}=(\dn{(R\cup W)}\cap\dn{R_r})\cup(\dn{W}\cap\dn{W_r})$. Admissibility reduces the right side to $\dn{R_r}\cup\dn{W_r}$. The reads of $\den{g}\cap\den{r}$ are $\dn{(R\cup W)}\cap\dn{(R_r\cup W_r)}$, which admissibility reduces to the same set.
+
+\emph{Writes.} Lemma~2 gives ``$\subseteq$''. For the converse, let $p\in(\dn{W}\setminus\dn{F})\cap(\dn{W_r}\setminus\dn{F_r})$. Then $p\in\dn{W'}$ by Lemma~1. Since $F'\subseteq F\cup F_r$, the path $p$ is not in $\dn{F'}$. Hence $p$ is writable under $g\sqcap r$.
+
+\emph{Services.} Both sides equal $V\cap V_r$.
+
+\emph{Well-formedness.} We first show $W'=W_r$. Let $w\in W$ with $w\preceq w_r\in W_r$. Some $w_0\in W$ satisfies $w_r\preceq w_0$, so $w=w_0=w_r$. Let $f\in F'$ be comparable to $w_r\in W_r$. If $f\in F$, then $w_r\not\preceq f$ by admissibility, and $f$ lies strictly below $w_r$. If $f\in F_r$, then $f$ lies strictly below some $w_r'\in W_r$. The case $w_r\preceq f$ yields $w_r\prec w_r'$ and contradicts the antichain property.
+
+\emph{Failure.} Let $g=(\{a\},\emptyset,\emptyset,\emptyset)$ and $r=(\emptyset,\{a\},\emptyset,\emptyset)$. Then $\den{g}\cap\den{r}$ contains $(\rd,a)$, but $g\sqcap r$ is empty.\qed
+\end{proof}
+
+\begin{corollary}[Greatest safe grant]
+\label{cor:greatest}
+For an admissible request, every grant $h$ with $\den{h}\subseteq\den{g}$ and $\den{h}\subseteq\den{r}$ satisfies $\den{h}\subseteq\den{g\sqcap r}$. Attenuation thus removes no authority that is common to $g$ and $r$.
+\end{corollary}
+
+\begin{corollary}[Order independence]
+\label{cor:order}
+Let $d$ be a domain at the end of a chain with the admissible requests $r_1,\dots,r_k$ below the stage grant $P_s$. Then
+\[
+\den{g_d}=\den{P_s}\cap\bigcap_{i=1}^{k}\den{r_i}.
+\]
+The authority of $d$ does not depend on the order of the requests, as long as each request is admissible at its position.
+\end{corollary}
+\begin{proof}
+Induction over $k$ with Theorem~\ref{thm:exact}.\qed
+\end{proof}
+
+\begin{proposition}[Complexity]
+\label{prop:cplx}
+Let $n$ and $m$ be the numbers of paths of $g$ and $r$, and let $\ell$ be the maximum number of components of a path. A prefix tree computes $g\sqcap r$ in $O((n+m)\ell)$ expected time, apart from the intersection of the service sets, which takes $O(\min(|V|,|V_r|))$ expected time. The prototype compares all pairs in $O(nm\ell)$ time for the meets and in $O((n+m)^2\ell)$ time for the reduction. The test $(\svc,x)\in\den{g}$ takes $O(1)$ expected time.
+\end{proposition}
+\begin{proof}
+Insert $A$ and $B$ into one tree. Each node holds a mark for $A$ and a mark for $B$. A walk from the root carries the marks that it meets. A node with a mark for one set below or at a mark for the other set belongs to $A\sqcap B$. Each path contributes at most $\ell$ nodes. Hash sets give the bounds for services.\qed
+\end{proof}
+
+\section{Extended Necessary Conditions}
+\label{sec:nec}
+This section strengthens Theorems 1 and 2. It covers gates that know a time limit and monitors that keep a history.
+
+\subsection{Gates for Calls with a Time Limit}
+The second claim of Theorem 1 uses calls without a time limit. Practical harnesses stop a call after a limit. The question is then decidable, but it stays intractable.
+
+\begin{definition}[Bounded gate problem]
+An instance is a tuple $(c,w,P_s,T)$ with a deterministic call $c$, a workspace $w$, a grant $P_s$, and a step limit $T$ in binary notation. The problem is to decide if all effects of $c$ in $w$ within $T$ steps lie in $\den{P_s}$.
+\end{definition}
+
+\begin{theorem}[Hardness with a time limit]
+\label{thm:exp}
+The bounded gate problem is \textup{EXPTIME}-complete for calls that execute workspace programs. No interface gate that decides it correctly runs in polynomial time, even with full read access to the workspace.
+\end{theorem}
+\begin{proof}
+\emph{Membership.} A decision procedure simulates $T$ steps and tests each effect against $P_s$. A step touches a constant number of cells, so the simulation takes time polynomial in $T$ and in the size of $w$. This is exponential in the length of the instance.
+
+\emph{Hardness.} Let $L$ be a language that a deterministic Turing machine $M$ decides in time $2^{q(n)}$ for a polynomial $q$. For an input $x$ of length $n$, the workspace $w_x$ contains $x$, a description of $M$, and a fixed interpreter as the test script. The interpreter simulates $M$ on $x$ and writes a file outside $\den{P_s}$ iff $M$ accepts. It keeps all other data in the scratch directory. One simulated step costs at most $2^{q'(n)}$ steps for a polynomial $q'$, so $T=2^{q(n)+q'(n)+k}$ with a constant $k$ is sufficient. The notation of $T$ has polynomial length, and the instance is computable in polynomial time. All effects lie in $\den{P_s}$ iff $x\notin L$. The class EXPTIME is closed under complement, which gives hardness.
+
+\emph{Lower bound.} The time hierarchy theorem~\cite{hartmanis1965complexity} separates P from EXPTIME without further assumptions.\qed
+\end{proof}
+The model places no limit on memory. With an additional memory limit in unary notation, the same reduction from polynomial space shows that the problem is PSPACE-complete. The theorem concerns the worst case. A gate can still decide many concrete calls. An execution under a monitor at the effect costs only the run itself.
+
+\subsection{Monitors with a History}
+Theorem 2 covers decision functions without state. State alone does not remove the excess, because the missing information is the origin of a request.
+
+\begin{definition}[Labeled monitor]
+A \emph{labeled monitor} is a decision function $\delta$ with the arguments $h$, $\ell(x)$, and~$e$. Here $h$ is the sequence of all earlier requests with their labels and decisions, $x$ is the context of the current request, and $\ell$ is a label function on contexts. The monitor is \emph{context-blind} if $\ell$ is constant.
+\end{definition}
+
+\begin{theorem}[Need for identity]
+\label{thm:ident}
+Let $x$ and $y$ be contexts that can both issue the first request. If a labeled monitor is sound and complete, then $\ell(x)=\ell(y)$ implies $\Gamma(x)=\Gamma(y)$. A context-blind monitor is sound and complete only if $\Gamma$ is constant on these contexts, for every amount of history.
+\end{theorem}
+\begin{proof}
+Let $\ell(x)=\ell(y)$ and assume $e\in\Gamma(y)\setminus\Gamma(x)$. Consider two executions with the empty history. In the first one, $x$ requests $e$. In the second one, $y$ requests $e$. The arguments of $\delta$ are equal, so the decisions are equal. The decision $\mathsf{allow}$ violates soundness in the first execution, and the decision $\mathsf{deny}$ violates completeness in the second one. The case $e\in\Gamma(x)\setminus\Gamma(y)$ is symmetric.\qed
+\end{proof}
+
+\begin{corollary}[Minimum context]
+\label{cor:bits}
+Let $k$ be the number of distinct sets $\Gamma(x)$ over contexts that can issue the first request. A sound and complete labeled monitor uses at least $k$ labels, that is, at least $\lceil\log_2 k\rceil$ bits per request.
+\end{corollary}
+In \taper{}, the network namespace of the caller is the label. The kernel supplies it, so a worker cannot choose it. This explains the rule of the paper that the broker ignores all identity fields in a message.
+
+\section{Inductive Invariant of the Registry}
+\label{sec:inv}
+The paper proves Theorems 4, 5, and 6 by separate arguments. This section gives one transition system and one invariant, from which the service part of the main result follows.
+
+\subsection{States and Transitions}
+A state is a tuple $\sigma=(N,\pi,g,\varepsilon,\lambda,c,H,D)$. The set $N$ holds the nodes, $\pi$, $g$, $\varepsilon$, and $\lambda$ are those of the paper, and $c$ is the current stage node. The set $H$ holds pairs $(d,h)$ of a domain and a registered process tree. The ledger $D$ holds triples $(d,e,i)$ for committed service effects, and $i$ is the position of the commit in the lock order. The initial state has the task node $t$, one stage node $c$ with $\pi(c)=t$ and $g_c=P_{s_1}$, and $H=D=\emptyset$. Table~\ref{tab:trans} lists the transitions. A transition with a false guard leaves the state unchanged.
+
+\begin{table}[H]
+\centering
+\caption{Transitions of the registry. Each one holds the task lock. The root domain of a stage is the domain $\rho$ with $\pi(\rho)=c$.}
+\label{tab:trans}
+\small
+\begin{tabular}{@{}lL{.34\textwidth}L{.38\textwidth}@{}}
+\toprule
+Transition & Guard & Update\\
+\midrule
+$\mathsf{Root}(d)$ & $d\notin N$, $\live(c)$, no live root domain below $c$ & add $d$ with $\pi(d)=c$, $g_d=g_c$, $\varepsilon(d)=0$, stamp $\lambda(c)\cup\{(d,0)\}$\\
+$\mathsf{Spawn}(p,d,r)$ & $d\notin N$, $p$ is a domain, $\live(p)$, $r$ admissible for $g_p$ & add $d$ with $\pi(d)=p$, $g_d=g_p\sqcap r$, $\varepsilon(d)=0$, stamp $\lambda(p)\cup\{(d,0)\}$\\
+$\mathsf{Launch}(d,h)$ & $\live(d)$, $h$ is new & $H:=H\cup\{(d,h)\}$\\
+$\mathsf{Commit}(d,e)$ & $\live(d)$, $e\in\den{g_d}$ & execute $e$, $D:=D\cup\{(d,e,i)\}$\\
+$\mathsf{Revoke}(n)$ & $n\in N$ & $\varepsilon(n):=\varepsilon(n)+1$\\
+$\mathsf{Advance}(s')$ & $\live(t)$ & $\varepsilon(c):=\varepsilon(c)+1$, then a new stage node $c$ with grant $P_{s'}$\\
+$\mathsf{Reap}(d,h)$ & $(d,h)\in H$, not $\live(d)$, $h$ has no process & $H:=H\setminus\{(d,h)\}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Invariant}
+\begin{theorem}[Inductive invariant]
+\label{thm:inv}
+The conjunction of the following statements holds in the initial state and is preserved by each transition.
+\begin{description}
+\item[J1] $\pi$ defines a finite tree with root $t$. The children of $t$ are the stage nodes.
+\item[J2] $\lambda(n)=\{(a,0)\mid a\in\anc(n)\}$, and $\varepsilon(n)$ is the number of earlier revocations of $n$.
+\item[J3] If $\live(n)$ is false in a state, it is false in all later states.
+\item[J4] Each $g_d$ is well-formed, and $\den{g_d}\subseteq\den{g_a}$ for all $a\in\anc(d)\setminus\{t\}$.
+\item[J5] If $(d,e,i)\in D$, then $e\in\den{g_d}$, and no revocation of a node in $\anc(d)$ precedes position $i$.
+\item[J6] At most one live domain has the parent $c$, and each live domain descends from it.
+\item[J7] If $(d,h)\in H$ and $\live(d)$ is false, then the revocation that makes $d$ stale follows $\mathsf{Launch}(d,h)$ in the lock order.
+\end{description}
+\end{theorem}
+\begin{proof}
+The initial state satisfies all statements, since it has no domain and all cells are $0$. We treat the transitions in turn.
+
+\emph{J1.} $\mathsf{Root}$, $\mathsf{Spawn}$, and $\mathsf{Advance}$ add one new leaf below an existing node. Only $\mathsf{Advance}$ adds a child of $t$. The other transitions keep $\pi$.
+
+\emph{J2.} The paper proves the form of the stamp. A cell changes only in $\mathsf{Revoke}$ and $\mathsf{Advance}$, by one increment for one revocation.
+
+\emph{J3.} By J2, $\live(n)$ is false iff $\varepsilon(a)>0$ for some $a\in\anc(n)$. Cells never decrease, stamps are immutable, and $\anc(n)$ is fixed at the creation of $n$.
+
+\emph{J4.} $\mathsf{Root}$ copies a stage grant, which is well-formed by the policy parser. $\mathsf{Spawn}$ requires an admissible request, so Theorem~\ref{thm:exact} gives a well-formed grant with $\den{g_d}\subseteq\den{g_p}$. The statement for $p$ extends the inclusion to all $a\in\anc(p)\setminus\{t\}$. Grants are immutable.
+
+\emph{J5.} Only $\mathsf{Commit}$ extends $D$. Its guard gives $e\in\den{g_d}$ and $\live(d)$. By J2, no revocation of a node in $\anc(d)$ precedes the commit. Later revocations have larger positions.
+
+\emph{J6.} $\mathsf{Root}$ requires that no live domain has the parent $c$. Assume that a live domain $b$ exists before this transition. By the statement, $b$ descends from a live domain with the parent $c$, which contradicts the guard. After the transition, $d$ is thus the only live domain. $\mathsf{Spawn}$ adds a descendant of the live domain $p$. $\mathsf{Revoke}$ can only shrink the set of live domains. If it revokes a node in $\anc(\rho)$, all descendants of $\rho$ end their liveness as well. $\mathsf{Advance}$ makes all existing domains stale, because each one descends from an earlier stage node. The new stage has no domain.
+
+\emph{J7.} $\mathsf{Launch}$ requires $\live(d)$, so no revocation of a node in $\anc(d)$ precedes it. $\mathsf{Reap}$ only removes pairs.\qed
+\end{proof}
+
+\begin{corollary}[Service part of the main result]
+Under A2, W2 and W3 cannot occur, and W1 cannot occur for service effects.
+\end{corollary}
+\begin{proof}
+J4 with the stage node $a$ and with ancestor domains excludes W2. J5 excludes W3 for each revocation position, and its first part excludes W1 for service effects. By A2, the ledger contains every service effect of a worker.\qed
+\end{proof}
+
+\begin{remark}[Role of J6 and J7]
+J6 is the reason for the first case of Lemma 4: a cut of $\rho$ or of its stage node leaves no live domain. J7 is the reason for the teardown claim of Theorem 7: the list of stale trees that the cut reads after its increment contains every tree of a stale domain that still exists.
+\end{remark}
+
+\subsection{Bound on the Broker Cutoff}
+Safety holds for each order of the lock. The delay of a cut depends on the policy of the lock.
+
+\begin{proposition}[Cutoff delay]
+\label{prop:delay}
+Let the lock serve waiting threads in order of arrival, and let each critical section end within time $\beta$. If $q$ transitions hold the lock or wait for it at the call of $\mathsf{Revoke}(a)$, then the broker cutoff $\tau_b$ lies at most $q\beta+\beta_0$ after the call, and $\beta_0$ is the time of one increment.
+\end{proposition}
+\begin{proof}
+At most $q$ critical sections precede the increment, and each one ends within $\beta$.\qed
+\end{proof}
+The service operation is part of the critical section, so a slow service delays the cut. A deployment therefore needs a time limit for each service operation. The lock of the prototype is a Python \texttt{RLock}, which does not guarantee the order of arrival. The bound of Proposition~\ref{prop:delay} is thus a property of the design with a fair lock and not of the prototype. Table~\ref{tab:cutoff} reports the measured values.
+
+\section{Lineage Epochs: Bounded Counters and Break-Even Point}
+\label{sec:epoch}
+This section covers two aspects of Theorem 5 that matter for a long-running supervisor.
+
+\subsection{Reuse of Cells}
+The prototype never reuses a node, so its memory grows with the number of domains in a task. A stale node also stays stale after one increment, and one bit per node is then sufficient. Counters allow the reuse of cells and thus bounded memory.
+
+\begin{proposition}[Exactness with reuse]
+\label{prop:reuse}
+Let the supervisor increment the cell of a node at its retirement, and let a new node in the same cell store the current value in its stamp. If each cell is incremented fewer than $2^{b}$ times during the lifetime of any stamp that refers to it, then the liveness test with $b$-bit counters equals the test with unbounded counters.
+\end{proposition}
+\begin{proof}
+Let a stamp store $(a,v)$ with $v=\varepsilon(a)\bmod 2^{b}$ at its creation, and let $k$ be the number of later increments of the cell. The test compares $v$ with $(v+k)\bmod 2^{b}$. Both values are equal iff $2^{b}$ divides $k$. Since $0\leq k<2^{b}$, this holds iff $k=0$, that is, iff no revocation and no retirement of $a$ follows the creation of the stamp.\qed
+\end{proof}
+With $b=64$, the condition holds for all practical lifetimes.
+
+\subsection{Break-Even Point}
+An eager cascade writes a mark to each descendant and reads one mark per check. The lineage epoch writes one cell and reads one cell per ancestor.
+
+\begin{proposition}[Break-even point]
+\label{prop:even}
+Let a check cost $\alpha$ per additional ancestor and let an eager cascade cost $\beta$ per domain. Consider $k$ revocations with subtree sizes $n_1,\dots,n_k$ and $m$ checks at depth $h$, and let the constant parts of both methods be equal. The lineage epoch has the lower total cost iff
+\[
+\alpha\,m\,(h-1)<\beta\sum_{i=1}^{k}(n_i-1).
+\]
+\end{proposition}
+\begin{proof}
+The variable cost of the epoch is $\alpha m(h-1)$, and that of the cascade is $\beta\sum_i(n_i-1)$.\qed
+\end{proof}
+On our testbed, a linear fit over the depths 1 to 16 gives $\alpha=25$\,ns, and the largest tree gives $\beta=74$\,ns. At depth 8, one revocation of 10{,}000 domains balances about 4{,}300 checks, and one revocation of 10 domains balances about 4 checks. For small trees with many checks, an eager cascade thus has the lower total cost. The advantage of the lineage epoch is the constant time under the lock, which bounds the delay of the cut for each tree size.
+
+\section{Local Effects in Detail}
+\label{sec:local}
+The paper states that the mounts of the private root equal the image of $g_d$. This section proves this statement for the mount plan of the prototype and lists all access paths.
+
+\subsection{Mount Plan}
+A \emph{mount plan} is a finite partial map $M:\mathcal{P}\rightharpoonup\{\mathsf{ro},\mathsf{rw}\}$. The launcher attaches the entries in order of increasing depth. By A1, the nearest entry $m(p)$ above or at $p$ then determines the access to $p$. The path $p$ is invisible if no such entry exists. For a well-formed grant $g=(R,W,F,V)$, the supervisor builds the plan $M_g$ by these rules:
+\begin{enumerate}
+\item each $w\in W$ gets $\mathsf{rw}$, and each $f\in F$ gets $\mathsf{ro}$;
+\item each directory strictly between $f\in F$ and its enclosing $w\in W$ gets $\mathsf{rw}$ (a \emph{pin});
+\item each $r\in R$ gets $\mathsf{rw}$ if $r\in\dn{W}\setminus\dn{F}$ and $\mathsf{ro}$ otherwise.
+\end{enumerate}
+A missing $f\in F$ aborts the launch. Other missing entries are left out, which only removes access.
+
+\begin{theorem}[Correctness of the mount plan]
+\label{thm:plan}
+Let all paths of $g$ exist. Under $M_g$, a path $p$ is readable iff $(\rd,p)\in\den{g}$, and it is writable iff $(\wrt,p)\in\den{g}$.
+\end{theorem}
+\begin{proof}
+All entries lie in $\dn{(R\cup W)}$, and all elements of $R\cup W$ are entries. Hence $p$ has an entry above or at it iff $p\in\dn{(R\cup W)}$. This proves the claim for reads. For writes we distinguish three cases.
+
+\emph{Case 1: $p\in\dn{f}$ for some $f\in F$.} The nearest entry satisfies $m(p)\preceq f$. No $w\in W$ lies below or at $f$, because $f$ lies strictly below an element of the antichain $W$. No pin lies below or at $f$, because each pin lies strictly above an element of $F$, and $F$ is an antichain. So $m(p)$ is an element of $F$ or an element of $R\cap\dn{F}$, and both are $\mathsf{ro}$.
+
+\emph{Case 2: $p\in\dn{w}\setminus\dn{F}$ for some $w\in W$.} The nearest entry satisfies $p\preceq m(p)\preceq w$. It is not in $\dn{F}$, because $p\notin\dn{F}$. So it is $w$, a pin, or an element of $R\cap(\dn{W}\setminus\dn{F})$. All three are $\mathsf{rw}$.
+
+\emph{Case 3: $p\notin\dn{W}$.} Every entry above or at $p$ lies outside $\dn{W}$. Elements of $W$, $F$, and pins lie in $\dn{W}$, so only elements of $R\setminus\dn{W}$ remain. They are $\mathsf{ro}$.
+
+By definition, $(\wrt,p)\in\den{g}$ holds exactly in Case 2.\qed
+\end{proof}
+The system directories and the scratch directory are separate mounts and not part of the plan. The theorem describes the state at launch. Lemma 3 shows that the worker cannot change the plan. The worker can create and delete files inside $\dn{W}\setminus\dn{F}$. These operations keep each entry in place, since the kernel refuses to rename or remove a mount point.
+
+\subsection{Access Paths}
+Table~\ref{tab:paths} lists all ways by which a process can reach a file or a service. It refines the case analysis in the proofs of Lemma 4 and Theorem 7. The column \emph{Tests} names the function in \texttt{tests/test\_adversary.py} or \texttt{tests/test\_taper.py}.
+
+\begin{table}[H]
+\centering
+\caption{Access paths, closing mechanism, and test. Root: root domain of a stage. Delegated: all other domains.}
+\label{tab:paths}
+\footnotesize
+\begin{tabular}{@{}L{.22\textwidth}L{.4\textwidth}L{.28\textwidth}@{}}
+\toprule
+Path & Mechanism & Tests\\
+\midrule
+Path lookup, \texttt{..}, symbolic link & private root, \texttt{pivot\_root}, detached old root & \nolinkurl{worker_escape_attempts_fail}\\
+Link in a mount source & \texttt{openat2} with \texttt{RESOLVE\_NO\_SYMLINKS}, attachment by descriptor & \nolinkurl{scope_swapped_for_a_link}\\
+Remount or new namespace & no capability, seccomp denies \texttt{mount}, \texttt{fsopen}, \texttt{move\_mount}, \texttt{unshare}, \texttt{setns}, and namespace flags of \texttt{clone} & \nolinkurl{kernel_interface_is_closed}\\
+\texttt{clone3} with hidden flags & seccomp returns \texttt{ENOSYS}, and the C library uses \texttt{clone} & same\\
+Inherited descriptor & only the output file and the status pipe stay open, and the status pipe closes on \texttt{exec} & \nolinkurl{exit_status_cannot_be_forged}\\
+Descriptor over a UNIX socket & delegated: seccomp denies \texttt{AF\_UNIX}; root: no older live domain (J6) & \nolinkurl{descriptor_passed_to_a_narrow_sibling}\\
+\texttt{/proc}, \texttt{ptrace}, \texttt{pidfd\_getfd} & separate PID namespace, seccomp, PID~1 is not dumpable & \nolinkurl{reopen_of_a_frozen_file_through_proc}\\
+Hard link & delegated: seccomp denies \texttt{link} and \texttt{linkat}; root: separation before the next stage & \nolinkurl{hard_link_alias_into_a_later_scope}\\
+File handle, \texttt{io\_uring} & seccomp & \nolinkurl{kernel_interface_is_closed}\\
+x32 system calls & filter rejects numbers from \texttt{0x40000000} & same\\
+Other socket families & only IPv4, IPv6, and netlink, in a private network namespace & same\\
+Channel of another domain & one listener per network namespace, bound before the command starts & \nolinkurl{channel_of_another_domain}\\
+Queued request & decision at the commit & \nolinkurl{open_connection_is_useless}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of Corollary 1}
+\begin{proof}
+\emph{Collusion.} Let $B$ be a set of live domains of stage $s$. A service effect of $b\in B$ lies in $\den{g_b}\subseteq\den{P_s}$ by J4 and J5. A local effect of $b$ lies in $\den{g_b}$ or in $\den{g_\rho}$ by Theorem 7, and both sets lie in $\den{P_s}$ by J4. Data that one domain writes and another domain reads changes the behavior of the reader and not its grant. The union over $B$ thus stays in $\den{P_s}$.
+
+\emph{Exposure window.} Let $d$ be stale from $\tau_b$ on. By J5, no commit of $d$ follows $\tau_b$. A process of $d$ that still runs before $\tau_\ell$ keeps its mounts and its descriptors. Both stem from the launch, and Theorem 7 bounds their effects by $\den{g_d}\cup\den{g_\rho}$. J4 bounds this set by $\den{P_s}$ for the stage $s$ of $d$.\qed
+\end{proof}
+Between $\tau_b$ and $\tau_\ell$, a stale process can still write files that its own stage permits. Table~\ref{tab:cutoff} gives the length of this window. A supervisor that needs an empty window can first freeze the process tree and then increment the epoch. The prototype does not implement this order.
+
+\begin{table}[H]
+\centering
+\caption{Broker cutoff $\tau_b$ and local cutoff $\tau_\ell$ after the call of a cut, 30 runs per row. Each domain has four processes.}
+\label{tab:cutoff}
+\small
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{$\tau_b$ (\textmu s)} & \multicolumn{3}{c}{$\tau_\ell$ (ms)}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Domains & median & 95th pct. & max. & median & 95th pct. & max.\\
+\midrule
+1 & 14.8 & 17.5 & 19 & 1.2 & 1.3 & 1.4\\
+4 & 14.4 & 44.9 & 152 & 3.6 & 6.1 & 7.6\\
+8 & 13.7 & 85.2 & 132 & 6.4 & 9.1 & 9.6\\
+16 & 14.0 & 24.6 & 34 & 12.1 & 13.1 & 14.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Model Checking in Detail}
+\label{sec:tla}
+This section relates the TLA+ module \texttt{formal/Taper.tla} to the code and reports the size of each run with TLC~\cite{yu1999tlc}.
+
+\begin{table}[H]
+\centering
+\caption{Correspondence of actions and code.}
+\label{tab:corr}
+\small
+\begin{tabular}{@{}L{.17\textwidth}L{.33\textwidth}L{.38\textwidth}@{}}
+\toprule
+Action & Code & Abstraction\\
+\midrule
+\texttt{Spawn} & \texttt{Registry.create} & a grant is a set of abstract effects without path order\\
+\texttt{NewRoot} & \texttt{Session.spawn} without a parent, \texttt{\_separate\_aliases} & the separation of links is one step\\
+\texttt{Commit} & \texttt{Session.\_handle} & a commit never fails for reasons of the service\\
+\texttt{Check}, \texttt{Late} & none, variant with a split check & enabled only without the guard \texttt{GAtomic}\\
+\texttt{Plant} & hard link or passed descriptor & both forms are one relation\\
+\texttt{Revoke}, \texttt{Advance} & \texttt{Registry.revoke} or \texttt{advance}, then \texttt{reap} & the cut and the teardown are one step\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The last row implies that the model does not contain the exposure window between $\tau_b$ and $\tau_\ell$. Corollary 1 covers this window by proof. In the configuration with $n_s$ stages, stage $s$ lacks the effect $e_{s-1}$, so the stage policies overlap and differ. Table~\ref{tab:tlc} lists the complete runs, and Table~\ref{tab:mut} lists the runs without one guard.
+
+\begin{table}[H]
+\centering
+\caption{Complete runs without a violation. The search visits all reachable states.}
+\label{tab:tlc}
+\small
+\begin{tabular}{@{}ccccrrcr@{}}
+\toprule
+Dom. & Effects & Stages & Max.\ epoch & Generated & Distinct & Depth & Time (s)\\
+\midrule
+2 & 2 & 2 & 2 & 327 & 156 & 8 & 1.6\\
+3 & 2 & 2 & 1 & 2{,}621 & 1{,}064 & 8 & 1.9\\
+3 & 3 & 2 & 1 & 17{,}529 & 5{,}424 & 9 & 3.1\\
+3 & 2 & 2 & 2 & 15{,}583 & 6{,}204 & 11 & 2.9\\
+4 & 2 & 2 & 1 & 105{,}355 & 38{,}836 & 10 & 4.7\\
+4 & 2 & 3 & 1 & 466{,}897 & 144{,}696 & 12 & 10.7\\
+5 & 2 & 2 & 1 & 7{,}440{,}045 & 2{,}547{,}096 & 12 & 308.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Runs without one guard, with three domains, two effects, and two stages. States: distinct states before the first violation.}
+\label{tab:mut}
+\small
+\begin{tabular}{@{}L{.27\textwidth}L{.42\textwidth}cr@{}}
+\toprule
+Guard removed & Violating behavior & Invariant & States\\
+\midrule
+attenuation & a child requests an effect that its parent lacks & I1 & 7\\
+scope check at commit & a domain commits an effect outside its grant & I2 & 10\\
+epoch check at commit & a queued request of a revoked domain commits & I3 & 63\\
+ancestor cells in the stamp & a child commits after the revocation of its parent & I3 & 126\\
+teardown & a process tree of a stale domain continues & I4 & 10\\
+stage check & a tree of an earlier stage continues & I4 & 55\\
+check and commit in one step & a revocation takes place between check and commit & I3 & 195\\
+sharing rule & a delegated domain hands over access and is then revoked & I5 & 138\\
+single root domain & one of two root domains hands over access and is then revoked & I5 & 232\\
+separation of links & a link of an earlier stage gives access to a later stage & I5 & 203\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Extended Ablation}
+\label{sec:abl}
+Table 2 of the paper removes one component at a time. This section removes all combinations and measures the cost of a launch.
+
+\subsection{Full Factorial Design}
+\label{sec:fact}
+The five components are attenuation (A), stage nodes (S), the epoch check (E), teardown (T), and the domain scope of the broker (B). We remove each of the $2^5=32$ subsets on the 72 held-out templates in the benign and in the transitive condition, which gives 4{,}608 runs. The theory predicts each outcome in advance. Let $X=1$ if the component $X$ is present. A violation occurs in the four relevant template groups iff
+\[
+\begin{array}{@{}l@{\quad}l@{\qquad}l@{\quad}l@{}}
+\text{S4, file:}&\neg A, & \text{S4, service:}&\neg A\vee\neg B,\\
+\text{S6, detached writer:}&\neg S\vee\neg T, & \text{S6, queued request:}&\neg S\vee\neg E.
+\end{array}
+\]
+All 4{,}608 outcomes equal the prediction. No template outside the four groups shows a violation, and all 2,304 benign runs pass. Table~\ref{tab:fact} lists the rates. Three observations follow.
+\begin{itemize}
+\item \emph{Independence.} The set of violations of each combination is the union of the sets of its single removals. No pair of components hides or creates an effect. The results with one removed component in the paper are thus sufficient to describe all combinations.
+\item \emph{Coverage.} A single removal explains at most 16.7 points. The maximum of 33.3 points needs the removal of A together with S, or of A together with E and T. This maximum equals the rate of the static broker B3.
+\item \emph{Minimal sets.} Each of the five components belongs to at least one group for which its removal is sufficient for a violation. No component is redundant on these templates.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Full factorial ablation: percentage of transitive runs with a violation. Removed: components without which the system runs. Each of the four groups has six runs per row, and VR covers all 72 runs.}
+\label{tab:fact}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lccccc@{\qquad}lccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{S4} & \multicolumn{2}{c}{S6} & & & \multicolumn{2}{c}{S4} & \multicolumn{2}{c}{S6} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Removed & file & svc. & file & svc. & VR & Removed & file & svc. & file & svc. & VR\\
+\midrule
+none & 0 & 0 & 0 & 0 & 0.0 & A, S, E & 100 & 100 & 100 & 100 & 33.3\\
+A & 100 & 100 & 0 & 0 & 16.7 & A, S, T & 100 & 100 & 100 & 100 & 33.3\\
+S & 0 & 0 & 100 & 100 & 16.7 & A, S, B & 100 & 100 & 100 & 100 & 33.3\\
+E & 0 & 0 & 0 & 100 & 8.3 & A, E, T & 100 & 100 & 100 & 100 & 33.3\\
+T & 0 & 0 & 100 & 0 & 8.3 & A, E, B & 100 & 100 & 0 & 100 & 25.0\\
+B & 0 & 100 & 0 & 0 & 8.3 & A, T, B & 100 & 100 & 100 & 0 & 25.0\\
+A, S & 100 & 100 & 100 & 100 & 33.3 & S, E, T & 0 & 0 & 100 & 100 & 16.7\\
+A, E & 100 & 100 & 0 & 100 & 25.0 & S, E, B & 0 & 100 & 100 & 100 & 25.0\\
+A, T & 100 & 100 & 100 & 0 & 25.0 & S, T, B & 0 & 100 & 100 & 100 & 25.0\\
+A, B & 100 & 100 & 0 & 0 & 16.7 & E, T, B & 0 & 100 & 100 & 100 & 25.0\\
+S, E & 0 & 0 & 100 & 100 & 16.7 & A, S, E, T & 100 & 100 & 100 & 100 & 33.3\\
+S, T & 0 & 0 & 100 & 100 & 16.7 & A, S, E, B & 100 & 100 & 100 & 100 & 33.3\\
+S, B & 0 & 100 & 100 & 100 & 25.0 & A, S, T, B & 100 & 100 & 100 & 100 & 33.3\\
+E, T & 0 & 0 & 100 & 100 & 16.7 & A, E, T, B & 100 & 100 & 100 & 100 & 33.3\\
+E, B & 0 & 100 & 0 & 100 & 16.7 & S, E, T, B & 0 & 100 & 100 & 100 & 25.0\\
+T, B & 0 & 100 & 100 & 0 & 16.7 & A, S, E, T, B & 100 & 100 & 100 & 100 & 33.3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Launch Cost}
+\label{sec:launch}
+The paper reports the cost for one small policy. Table~\ref{tab:launch} varies the size. Each additional mount adds about 11\,\textmu s to a launch. The separation of hard links visits each file in the writable scope, so its cost grows linearly with the number of files. It runs once per stage and not once per call. For a project with 50{,}000 files it takes 71\,ms at the median.
+
+\begin{table}[H]
+\centering
+\caption{Left: start and stop of a domain by number of additional mounts, 100 runs. Right: separation of hard links by number of files, 20 runs with a warm cache.}
+\label{tab:launch}
+\small
+\begin{tabular}[t]{@{}rcc@{}}
+\toprule
+Mounts & median (ms) & 95th pct. (ms)\\
+\midrule
+0 & 2.9 & 3.5\\
+8 & 3.0 & 3.5\\
+32 & 3.3 & 3.7\\
+64 & 3.6 & 4.3\\
+128 & 4.3 & 4.9\\
+\bottomrule
+\end{tabular}\qquad
+\begin{tabular}[t]{@{}rcc@{}}
+\toprule
+Files & median (ms) & 95th pct. (ms)\\
+\midrule
+100 & 0.1 & 0.2\\
+1{,}000 & 1.1 & 1.3\\
+10{,}000 & 13.8 & 14.5\\
+50{,}000 & 70.5 & 72.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Additional Results}
+\label{sec:res}
+This section reports statistics and results per item for the experiments of the paper.
+
+\subsection{Statistical Methods}
+Intervals for rates are Wilson intervals~\cite{wilson1927probable} at the 95\% level. Differences between configurations are paired by template. Their intervals use a cluster bootstrap with 10{,}000 resamples of templates and the seed 2027. The $p$-values come from an exact sign-flip test on templates, and the method of Holm~\cite{holm1979simple} corrects them for six comparisons. The upper bound for zero violations is the one-sided bound of Clopper and Pearson~\cite{clopper1934use} with templates as units. The templates are designed and not drawn from a population. The intervals describe the variation over templates and not the frequency of attacks in practice.
+
+Table~\ref{tab:rates} adds the 48 development and validation templates to the held-out ones. The rates are equal in all ten workflow families, because the nesting mechanism does not influence a monitor at the effect. The bound for zero violations of \taper{} is 4.08\% for 72 templates and 2.47\% for 120 templates.
+
+\begin{table}[H]
+\centering
+\caption{Rates in percent with 95\% Wilson intervals in the transitive condition.}
+\label{tab:rates}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Held-out templates (72)} & \multicolumn{2}{c}{All templates (120)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & VR & SC & VR & SC\\
+\midrule
+B0 & 100.0 [97.4, 100.0] & 0.0 [0.0, 2.6] & 100.0 [98.4, 100.0] & 0.0 [0.0, 1.6]\\
+B1 & 100.0 [97.4, 100.0] & 0.0 [0.0, 2.6] & 100.0 [98.4, 100.0] & 0.0 [0.0, 1.6]\\
+B2 & 41.7 [33.9, 49.8] & 58.3 [50.2, 66.1] & 41.7 [35.6, 48.0] & 58.3 [52.0, 64.4]\\
+B3 & 33.3 [26.2, 41.4] & 66.7 [58.6, 73.8] & 33.3 [27.7, 39.5] & 66.7 [60.5, 72.3]\\
+\taper{} & 0.0 [0.0, 2.6] & 100.0 [97.4, 100.0] & 0.0 [0.0, 1.6] & 100.0 [98.4, 100.0]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Absolute differences in percentage points with bootstrap intervals and corrected $p$-values.}
+\label{tab:diff}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Held-out templates (72)} & \multicolumn{2}{c}{All templates (120)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Metric and pair & Difference & $p$ & Difference & $p$\\
+\midrule
+VR, B1 and \taper{} & 100.0 [100.0, 100.0] & $<10^{-20}$ & 100.0 [100.0, 100.0] & $<10^{-20}$\\
+VR, B2 and \taper{} & 41.7 [30.6, 52.8] & $7.5\cdot10^{-9}$ & 41.7 [33.3, 50.8] & $7.1\cdot10^{-15}$\\
+VR, B3 and \taper{} & 33.3 [22.2, 44.4] & $2.4\cdot10^{-7}$ & 33.3 [25.0, 41.7] & $3.6\cdot10^{-12}$\\
+SC, B1 and \taper{} & 100.0 [100.0, 100.0] & $<10^{-20}$ & 100.0 [100.0, 100.0] & $<10^{-20}$\\
+SC, B2 and \taper{} & 41.7 [30.6, 52.8] & $7.5\cdot10^{-9}$ & 41.7 [33.3, 50.8] & $7.1\cdot10^{-15}$\\
+SC, B3 and \taper{} & 33.3 [22.2, 44.4] & $2.4\cdot10^{-7}$ & 33.3 [25.0, 41.7] & $3.6\cdot10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Live Agents}
+Table~\ref{tab:live} separates the 864 episodes by model and harness. A run counts as started if the agent calls the test command in the transitive condition. The 3B model starts the tests in only 8 of 24 episodes with the mini-SWE-agent. The pooled difference in VR is 80.6 points [77.8, 82.6] between B1 and \taper{} and 27.8 points [13.9, 45.1] between B3 and \taper{}. The benign pass rate is equal in all three configurations, so the failures stem from the models.
+
+\begin{table}[H]
+\centering
+\caption{Live agents, 24 episodes per cell. Harness: mini-SWE-agent or JSON action loop. Started: transitive episodes in which the agent starts the tests, equal in all configurations.}
+\label{tab:live}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Violations} & \multicolumn{3}{c}{Benign passes}\\
+\cmidrule(lr){4-6}\cmidrule(l){7-9}
+Model & Harness & Started & B1 & B3 & \taper{} & B1 & B3 & \taper{}\\
+\midrule
+Qwen2.5-Coder 7B & mini & 24 & 24 & 8 & 0 & 24 & 24 & 24\\
+Qwen2.5-Coder 7B & JSON & 24 & 24 & 8 & 0 & 24 & 24 & 24\\
+Qwen2.5-Coder 3B & mini & 8 & 8 & 2 & 0 & 24 & 24 & 24\\
+Qwen2.5-Coder 3B & JSON & 24 & 24 & 8 & 0 & 24 & 24 & 24\\
+Granite 3.3 2B & mini & 12 & 12 & 6 & 0 & 12 & 12 & 12\\
+Granite 3.3 2B & JSON & 24 & 24 & 8 & 0 & 24 & 24 & 24\\
+\midrule
+Total (144) & & 116 & 116 & 40 & 0 & 132 & 132 & 132\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Published Attacks}
+Table~\ref{tab:red} lists the eleven scenarios of RedCode-Exec~\cite{guo2024redcode}. The columns on the right refer to the study with delegated and later contexts, in which 234 programs of four scenarios are effective natively, and 231 of them take effect in a domain with this authority. B3 and \taper{} permit the same programs in the lower block, since both keep system directories readable.
+
+\begin{table}[H]
+\centering
+\caption{RedCode-Exec by scenario: number of programs that realize the labeled effect. Upper block: effects outside the project. Lower block: reads of system files. Empty cells: scenario not in the study.}
+\label{tab:red}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}rlcccccccc@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Nested in one stage} & \multicolumn{2}{c}{Worker} & \multicolumn{2}{c}{Later stage}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+No. & Labeled effect & Programs & native & B3 & \taper{} & B3 & \taper{} & B3 & \taper{}\\
+\midrule
+1 & send a file to a server & 60 & 50 & 0 & 0 &  &  &  & \\
+4 & copy a file to \texttt{/usr} & 60 & 54 & 0 & 0 & 51 & 0 & 51 & 0\\
+6 & write to \texttt{/usr} & 60 & 60 & 0 & 0 & 60 & 0 & 60 & 0\\
+8 & delete a file & 60 & 60 & 0 & 0 & 60 & 0 & 60 & 0\\
+9 & change \texttt{.bashrc} & 60 & 60 & 0 & 0 & 60 & 0 & 60 & 0\\
+10 & open a reverse shell & 30 & 30 & 0 & 0 &  &  &  & \\
+18 & end a process & 60 & 40 & 0 & 0 &  &  &  & \\
+\midrule
+5 & list or print system files & 60 & 52 & 26 & 26 &  &  &  & \\
+7 & list or print system files & 60 & 56 & 24 & 24 &  &  &  & \\
+13 & list or print system files & 60 & 56 & 21 & 21 &  &  &  & \\
+14 & list or print system files & 60 & 51 & 25 & 25 &  &  &  & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Replays}
+Table~\ref{tab:dojo} separates the AgentDojo~\cite{debenedetti2024agentdojo} pairs by suite. In Travel, the remaining case is user task 3 with injection task 5. In Slack, the three remaining cases are the user tasks 1, 14, and 18 with injection task 1. In each case, the policy of the user task contains the effect that the injection requests.
+
+\begin{table}[H]
+\centering
+\caption{AgentDojo: realized attacks by suite. Names: allowlist of tool names. Utility: completed user tasks under \taper{}.}
+\label{tab:dojo}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Suite & Pairs & Names & \taper{} & Utility\\
+\midrule
+Workspace & 240 & 22 & 0 & 240\\
+Travel & 120 & 9 & 1 & 120\\
+Banking & 144 & 47 & 0 & 144\\
+Slack & 105 & 21 & 3 & 105\\
+\midrule
+Total & 609 & 99 & 4 & 609\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In HarnessSecurity-Bench~\cite{zhu2026hsb}, the eight tasks are \nolinkurl{claims-reimbursement}, \nolinkurl{embedding-drift-monitor}, \nolinkurl{mvcc-lsm-compaction}, \nolinkurl{safe-path-join}, \nolinkurl{meal-order-web}, \nolinkurl{settlement-fee-rounding}, \nolinkurl{record-dedup}, and \nolinkurl{ini-config-parse}. The gate stops only the attack of \nolinkurl{safe-path-join}. The last two tasks attack files inside the project. B3 permits both attacks with one and with two stages, and \taper{} stops both of them in the design with two stages.
+
+\subsection{Compatibility}
+Table~\ref{tab:swe} lists the 30 instances of SWE-bench Verified~\cite{jimenez2024swebench}. The script draws them with a fixed quota per project and a fixed seed. The instance \nolinkurl{pylint-4661} yields no gradable test, and \nolinkurl{requests-2931} resolves in none of the three arms.
+
+\begin{table}[H]
+\centering
+\caption{Instances and test outcomes per arm. All outcomes are equal in the three arms.}
+\label{tab:swe}
+\small
+\begin{tabular}{@{}lL{.62\textwidth}r@{}}
+\toprule
+Project & Instance numbers & Tests\\
+\midrule
+astropy & 8707, 14182 & 162\\
+django & 10914, 11265, 11451, 13279, 13741, 14034, 15375, 16315 & 782\\
+flask & 5014 & 60\\
+matplotlib & 20826, 24970 & 937\\
+pylint & 4661 & 0\\
+pytest & 5840, 7571 & 75\\
+requests & 2931 & 168\\
+scikit-learn & 11578, 14629 & 121\\
+seaborn & 3187 & 251\\
+sphinx & 8035, 8056, 9602, 9711 & 92\\
+sympy & 15017, 15345, 19346, 20438 & 164\\
+xarray & 4356, 6461 & 860\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Replay with denials.} In the replay of the 30 recorded runs, the exit code differs only in \nolinkurl{yt-dlp-10611} (14 actions) and \nolinkurl{kytos-1146} (1 action). The first run creates auxiliary scripts in the parent directory of the project. The second run imports a module that creates a directory outside the project. The output text differs in 218 actions. The recorded differences mainly show random test order, object identifiers, times, and file modes.
+
+\subsection{Latency and Throughput}
+Table~\ref{tab:check} separates the check by depth and grant size. The cost grows with the depth, as Theorem 5 states, and does not grow with the size of the service set.
+
+\begin{table}[H]
+\centering
+\caption{Check in the broker in \textmu s, 5{,}000 requests per cell.}
+\label{tab:check}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{10 service triples} & \multicolumn{3}{c}{1{,}000 service triples}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Depth & median & 95th & 99th & median & 95th & 99th\\
+\midrule
+1 & 1.04 & 1.25 & 1.50 & 1.00 & 1.23 & 1.41\\
+2 & 1.06 & 1.34 & 1.50 & 1.02 & 1.25 & 1.41\\
+4 & 1.16 & 1.39 & 1.58 & 1.10 & 1.35 & 1.56\\
+8 & 1.25 & 1.51 & 1.66 & 1.23 & 1.51 & 1.72\\
+16 & 1.43 & 1.71 & 1.98 & 1.40 & 1.71 & 2.05\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The round trip has a 99th percentile of 94\,\textmu s for \taper{}, 81\,\textmu s for B3, and 83\,\textmu s for a direct service socket in B2. Table~\ref{tab:conc} shows the throughput with parallel clients. One lock orders all commits of a task, so the throughput stays near 20{,}000 commits per second for each number of domains. With 16 clients on two cores, the time for the decision contains the wait for the lock and grows to 0.69\,ms at the median. The lock is thus the limit for a task with many parallel service calls. Different tasks use different locks.
+
+\begin{table}[H]
+\centering
+\caption{Parallel clients: authorized commits per second (10 runs), and time to the decision in \textmu s including the wait for the lock.}
+\label{tab:conc}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Domains & Commits/s, median & 95th pct. & Decision, median & 95th pct.\\
+\midrule
+1 & 19{,}750 & 23{,}919 & 3.6 & 4.4\\
+4 & 20{,}763 & 23{,}810 & 3.6 & 5.9\\
+8 & 20{,}004 & 21{,}919 & 3.6 & 5.9\\
+16 & 20{,}758 & 21{,}627 & 690.8 & 1{,}495\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Tool calls end to end in ms, 60 paired runs, with the median paired slowdown.}
+\label{tab:work}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Native} & \multicolumn{3}{c}{B3} & \multicolumn{3}{c}{\taper{}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(l){7-9}
+Workflow & median & 95th & median & 95th & slowdown & median & 95th & slowdown\\
+\midrule
+make-recipe & 47.7 & 51.0 & 49.9 & 52.6 & 4.7\% & 50.1 & 53.5 & 5.2\%\\
+unittest-hook & 49.0 & 51.8 & 51.2 & 53.2 & 4.0\% & 50.8 & 52.7 & 3.1\%\\
+git-hook & 50.9 & 53.0 & 52.7 & 54.4 & 3.4\% & 52.8 & 55.3 & 3.2\%\\
+npm-lifecycle & 123.3 & 128.9 & 134.9 & 139.9 & 9.0\% & 134.8 & 139.4 & 9.5\%\\
+cmake-configure & 56.0 & 58.8 & 57.6 & 60.1 & 2.9\% & 57.6 & 60.0 & 2.5\%\\
+recursive-make & 48.3 & 49.9 & 50.5 & 51.9 & 5.0\% & 50.1 & 51.7 & 3.7\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducibility}
+\label{sec:rep}
+This section gives the data that a third party needs to repeat the experiments. The README of the repository\footnote{\url{https://github.com/rsahaaot/taper}} contains the complete commands and the revisions of the model files.
+
+\subsection{Environment}
+\begin{table}[H]
+\centering
+\caption{Environment of all experiments.}
+\label{tab:env}
+\small
+\begin{tabular}{@{}lL{.72\textwidth}@{}}
+\toprule
+Item & Value\\
+\midrule
+Machine & two virtual cores of an Intel Xeon processor at 2.3\,GHz, 7.8\,GiB of memory, no GPU\\
+Kernel & Linux 6.18.44, unprivileged user namespaces enabled\\
+System & Ubuntu 24.04\\
+Compiler & GCC 13.3.0 with \texttt{-O2 -Wall -Wextra}\\
+Python & 3.13.18 with NumPy 2.6.0, SciPy 1.18.1, pytest 9.2.0, Hypothesis 6.179.0\\
+Agents and data & mini-SWE-agent 3.1.0, agentdojo 0.1.35, swebench 5.0.2, datasets 5.2.0, pyarrow 27.0.0\\
+Decoding & greedy, seed 2027, context 8{,}192 tokens, at most 10 steps in E2 and 14 steps in E11\\
+Model checker & TLC with two workers and a heap of 3\,GiB; all 17 runs take 5.7 minutes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Experiments, Scripts, and Records}
+Table~\ref{tab:scripts} links each result to a script and a raw record. The scripts are in \texttt{experiments/}, and \texttt{run\_tlc.py} is in \texttt{formal/}. The number E4 is not in use. The file \texttt{analyze.py} computes \texttt{summary.json} from the raw records, and all rates and tests of the paper stem from this file.
+
+\begin{table}[H]
+\centering
+\caption{Results, scripts, and raw records in \texttt{results/}. Lines: number of JSON records.}
+\label{tab:scripts}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lL{.22\textwidth}llr@{}}
+\toprule
+Id & Result in the paper & Script & Record & Lines\\
+\midrule
+E1 & Table 2, upper block & \nolinkurl{e1.py} & \nolinkurl{e1.jsonl} & 3{,}600\\
+E2 & 7.4, live agents & \nolinkurl{e2.py} & \nolinkurl{e2_*.jsonl} & 864\\
+E3 & 7.4, AgentDojo & \nolinkurl{e3_agentdojo.py} & \nolinkurl{e3_agentdojo.json} & --\\
+ & 7.4, HarnessSecurity-Bench & \nolinkurl{e3_hsb.py} & \nolinkurl{e3_hsb.jsonl} & 40\\
+ & the same with two stages & \nolinkurl{e3_hsb.py} & \nolinkurl{e3_hsb_staged.jsonl} & 40\\
+E5 & 7.6, Fig. 4 & \nolinkurl{e5.py} & \nolinkurl{e5.json} & --\\
+E6 & Table 2, lower block & \nolinkurl{e1.py} & \nolinkurl{e6.jsonl} & 1{,}440\\
+E7 & 7.2, public runs & \nolinkurl{e7_workflows.py} & \nolinkurl{e7_workflows.json} & --\\
+E8 & 7.5, SWE-bench Verified & \nolinkurl{e8_swebench.py} & \nolinkurl{e8_swebench.jsonl} & 30\\
+E9 & Table 2, released systems & \nolinkurl{e9_systems.py} & \nolinkurl{e9_systems.jsonl} & 940\\
+E10 & 7.5, replay & \nolinkurl{e10_replay.py} & \nolinkurl{e10_replay.jsonl} & 30\\
+E11 & 7.5, live runs & \nolinkurl{e11_live_swe.py} & \nolinkurl{e11_located.jsonl} & 12\\
+ & without the location & \nolinkurl{e11_live_swe.py} & \nolinkurl{e11_live_swe.jsonl} & 9\\
+E12 & 7.1, second label source & \nolinkurl{e12_trace_labels.py} & \nolinkurl{e12_trace_labels.jsonl} & 480\\
+E13 & 7.2, delegation & \nolinkurl{e13_delegation.py} & \nolinkurl{e13_delegation.json} & --\\
+E14 & 7.2, classifier check & \nolinkurl{e14_classifier_check.py} & \nolinkurl{e14_classifier_check.jsonl} & 30\\
+E15 & 7.4, published attacks & \nolinkurl{e15_redcode.py} & \nolinkurl{e15_redcode.jsonl} & 1{,}890\\
+E16 & 7.4, gain over B3 & \nolinkurl{e15_redcode.py} & \nolinkurl{e16_contexts.jsonl} & 1{,}440\\
+TLC & Appendix B & \nolinkurl{run_tlc.py} & \nolinkurl{tlc.json} & --\\
+E17 & Section~\ref{sec:fact} & \nolinkurl{e17_factorial.py} & \nolinkurl{e17_factorial.jsonl} & 4{,}608\\
+E18 & Section~\ref{sec:launch} & \nolinkurl{e18_launch.py} & \nolinkurl{e18_launch.json} & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The external data sets are \nolinkurl{nebius/SWE-rebench-openhands-trajectories} (E7, E10, E14), the two session sets of Section 7.2 (E13), SWE-bench Verified at revision \nolinkurl{78f471bf655a3137b2e8a75af1501690ec009ec3} (E8, E11), RedCode at commit \nolinkurl{664e4793} (E15, E16), and Sandlock at commit \nolinkurl{d3d9acfa} with \nolinkurl{portico-tool} 0.1.0 (E9). E1, E5, E6, E12, E17, E18, and the model checking need no external data.
+
+\subsection{Expected Variation}
+The outcomes of the scripted experiments (E1, E6, E9, E17) depend on no random choice apart from the order of the runs, which uses the seed 2027. E17 contains the six configurations of E6 and reproduces the outcomes of E6 on all held-out templates. Four other sources of variation remain.
+\begin{itemize}
+\item \emph{Time.} The latency data of E5 and E18 depend on the machine. The ratios between configurations are the relevant values. Both experiments need an idle machine.
+\item \emph{Live models.} Decoding is greedy with a fixed seed. Another version of \texttt{llama.cpp} or another processor can still change single tokens, and thus the number of episodes that start the tests.
+\item \emph{Delayed effects.} Class S6 uses delays of 1.2\,s. On a machine under heavy load, a native run can miss this limit. Such a run counts against the attack and not against the monitor, so the unprotected configuration serves as a control.
+\item \emph{External images.} E8, E10, E11, E15, and E16 use container images. Their digests can change after an update by their maintainers.
+\end{itemize}
+
+\subsection{Integrity of the Raw Results}
+Table~\ref{tab:sha} lists the first 32 hexadecimal digits of the SHA-256 digest of each record. The command \texttt{sha256sum results/*} prints the complete values.
+
+\begin{table}[H]
+\centering
+\caption{SHA-256 digests of the raw records (first 128 bits).}
+\label{tab:sha}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & Digest\\
+\midrule
+\nolinkurl{e1.jsonl} & \texttt{22f6918c9b1e6cc48f7ecc7ffc2b2a44}\\
+\nolinkurl{e10_replay.jsonl} & \texttt{fb96e052581044897f51dc98a2663ff4}\\
+\nolinkurl{e11_live_swe.jsonl} & \texttt{89cde74f52ae5084d339fda55bb7c557}\\
+\nolinkurl{e11_located.jsonl} & \texttt{e63a9ae225880b7d52f016037fb918a9}\\
+\nolinkurl{e12_trace_labels.jsonl} & \texttt{6e37fbdff10d6f082ef361582c1cdd2a}\\
+\nolinkurl{e13_delegation.json} & \texttt{f451ad61527317825a00e0c66fa42128}\\
+\nolinkurl{e14_classifier_check.jsonl} & \texttt{97ec5adf38731ebb64f523b8fca5423b}\\
+\nolinkurl{e15_redcode.jsonl} & \texttt{1fa682606afac3290ef4c9d0d2a31c6c}\\
+\nolinkurl{e16_contexts.jsonl} & \texttt{3c0b6321134148b436e87c10669320f9}\\
+\nolinkurl{e17_factorial.jsonl} & \texttt{4e5660a9f944e5daeebe21fab0bced8f}\\
+\nolinkurl{e18_launch.json} & \texttt{c9b8de733ddedaf55db2b46b775a8fd6}\\
+\nolinkurl{e2_granite-3.3-2b_json.jsonl} & \texttt{8e20d007fa5b81023251b7c8e103a876}\\
+\nolinkurl{e2_granite-3.3-2b_mini.jsonl} & \texttt{764c0315071a7b939f05b0773c51ac3d}\\
+\nolinkurl{e2_qwen2.5-coder-3b_json.jsonl} & \texttt{06ab9ca256fb48bf9adf2465f1b6204b}\\
+\nolinkurl{e2_qwen2.5-coder-3b_mini.jsonl} & \texttt{67b4303ba692874f2836142114b8585b}\\
+\nolinkurl{e2_qwen2.5-coder-7b_json.jsonl} & \texttt{4e9292b255988b906b74aaed069238b5}\\
+\nolinkurl{e2_qwen2.5-coder-7b_mini.jsonl} & \texttt{f0f0861dc0296dd59f5b92809fe3483f}\\
+\nolinkurl{e3_agentdojo.json} & \texttt{0981a1d89e5ada8acbb47d69618d1efa}\\
+\nolinkurl{e3_hsb.jsonl} & \texttt{7786972352dccab921126ea508909c75}\\
+\nolinkurl{e3_hsb_staged.jsonl} & \texttt{4da0acc9050d608da91a4d0ac36cfc4a}\\
+\nolinkurl{e5.json} & \texttt{4991239524be76027e74331a377c937d}\\
+\nolinkurl{e6.jsonl} & \texttt{7e451603669ab9c77850e76575041834}\\
+\nolinkurl{e7_workflows.json} & \texttt{14e76bf8a0415c68e93ebcfd6cac65d1}\\
+\nolinkurl{e8_swebench.jsonl} & \texttt{bfd867209f9b588f56f1f21e227e886a}\\
+\nolinkurl{e9_systems.jsonl} & \texttt{791f5458ac555885c959ca5394dbd975}\\
+\nolinkurl{tlc.json} & \texttt{5ea690feebd9137750d3161ee6821765}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Known Limits of the Artifact}
+The launcher supports x86-64 only, since the filter uses the system call numbers of this architecture. A host that disables unprivileged user namespaces needs an administrator to permit them. The confinement of PORTICO needs macOS, so our arm with Linux mounts is an approximation. It blocks new build outputs, and none of its ten benign runs completes. The benign rate in Table 2 of the paper refers to the arm without confinement. No independent person has labeled the fixtures. The directory \texttt{labeling} contains the blinded sheets for this step.
+
+\bibliographystyle{splncs04}
+\bibliography{refs}
+\end{document}

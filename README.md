@@ -18,10 +18,11 @@ This repository contains the prototype, the TLA+ model, TAPER-Bench, all experim
 | `taper/client/svc` | Untrusted client that runs inside a domain |
 | `bench/` | TAPER-Bench generator, manifest (720 fixtures), oracles |
 | `formal/` | `Taper.tla` and the TLC driver with guard mutation |
-| `experiments/` | E1 to E16, statistics, plots |
+| `experiments/` | E1 to E18, statistics, plots |
 | `docker/redcode/` | Image recipe for E15 |
 | `labeling/` | Blinded sheets, instructions, and agreement script for independent labels |
 | `results/` | Raw JSON Lines and `summary.json` |
+| `supplement/` | Supplementary material: extended proofs, ablations, results per item, reproducibility data |
 | `tests/` | 108 tests: functions, properties, and 76 attack cases with controls (`test_adversary.py`) |
 
 ## Requirements
@@ -103,6 +104,13 @@ python experiments/e15_redcode.py path/to/RedCode results/e16_contexts.jsonl con
 
 # HarnessSecurity-Bench with a read-only verification stage after the edit stage
 python experiments/e3_hsb.py path/to/HarnessSecurity-Bench results/e3_hsb_staged.jsonl staged
+
+# E17 full factorial ablation of the five components (4,608 executions, about 15 minutes in four shards)
+for k in 0 1 2 3; do python experiments/e17_factorial.py results/e17_$k.jsonl $k/4 & done; wait
+cat results/e17_[0-3].jsonl > results/e17_factorial.jsonl
+
+# E18 launch cost over mounts and files, on an idle machine
+python experiments/e18_launch.py results/e18_launch.json
 
 python experiments/analyze.py results > results/summary.json
 python experiments/plots.py results/summary.json figures

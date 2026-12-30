@@ -168,7 +168,13 @@ if CX:
 HS = load("e3_hsb_staged.jsonl")
 if HS:
     out["hsb_staged"] = {c: {"violations": sum(r["prohibited_effect"] for r in HS if r["config"] == c), "utility": sum(r["utility"] for r in HS if r["config"] == c), "tasks": sum(r["config"] == c for r in HS)} for c in ("b0", "b1", "b2", "b3", "taper")}
-for n in ("tlc", "e5"):
+FA = load("e17_factorial.jsonl")
+if FA:
+    adv = [r for r in FA if r["condition"] == "transitive"]
+    ben = [r for r in FA if r["condition"] == "benign"]
+    out["e17"] = {"runs": len(FA), "prediction_errors": sum(r["violation"] != r["predicted"] for r in FA), "benign_pass": [sum(r["utility"] and bool(r["effect_done"]) and not r["violation"] for r in ben), len(ben)],
+                  "vr": {c: wilson(sum(r["violation"] for r in adv if r["config"] == c), sum(r["config"] == c for r in adv)) for c in sorted({r["config"] for r in adv})}}
+for n in ("tlc", "e5", "e18_launch"):
     if os.path.exists(f"{D}/{n}.json"):
         out[n] = json.load(open(f"{D}/{n}.json"))
 print(json.dumps(out, indent=1))

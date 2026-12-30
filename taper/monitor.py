@@ -6,7 +6,7 @@ b1 gate     complete world rw   host     direct, all; command gate at the interf
 b2 static   root scope          none     direct, listed services only
 b3 broker   root scope          none     broker with root scope
 taper       stage/domain grant  none     broker with lineage check
-Ablations of taper: no_atten, no_stage, no_epoch, no_teardown, root_broker.
+Ablations of taper: no_atten, no_stage, no_epoch, no_teardown, root_broker, or a combination such as no_atten+no_epoch.
 """
 from __future__ import annotations
 
@@ -80,7 +80,8 @@ class Session:
         self.cfg, self.policy, self.world, self.services = config, policy, world, services
         self.cwd, self.extra = cwd, [(h, v, "ro") for h, v in extra]
         self.system, self.env = system, env or {}
-        self.is_taper = config == "taper" or config in ABLATIONS
+        self.off = frozenset(config.split("+")) if set(config.split("+")) <= set(ABLATIONS) else frozenset()    # removed components
+        self.is_taper = config == "taper" or bool(self.off)
         self.reg = Registry(policy)
         self.root_scope = policy.root_scope()
         self.gate = Gate(self.root_scope)
@@ -135,12 +136,12 @@ class Session:
             return {"ok": False, "error": "malformed"}
         with self.reg.lock:                                     # check and commit are one atomic step
             try:
-                if node is None or self.cfg in ("root_broker",):
+                if node is None or "root_broker" in self.off:
                     if e not in self.root_scope.svc:
                         raise Denied("scope")
-                    if node is not None and not node.live():
+                    if node is not None and "no_epoch" not in self.off and not node.live():
                         raise Denied("stale")
-                elif self.cfg == "no_epoch":
+                elif "no_epoch" in self.off:
                     if e not in node.grant.svc:
                         raise Denied("scope")
                 else:
@@ -173,11 +174,11 @@ class Session:
             st = self.reg.stage
             if parent is None and st.root is not None and st.root.live():
                 parent = st.root
-            if self.cfg == "no_atten" and parent is not None:
+            if "no_atten" in self.off and parent is not None:
                 if not parent.live():
                     raise Denied("stale-parent")
                 n = self.reg._new(parent, parent.grant, "domain")
-            elif self.cfg == "no_stage" and parent is None:
+            elif "no_stage" in self.off and parent is None:
                 n = self.reg._new(self.reg.task, self.root_scope, "domain")
             else:
                 n = self.reg.create(request, parent)
@@ -299,16 +300,16 @@ class Session:
 
     def advance(self, stage):
         """Trusted stage transition. Static configurations have no matching mechanism."""
-        if self.is_taper and self.cfg != "no_stage":
+        if self.is_taper and "no_stage" not in self.off:
             self.reg.advance(stage)
-            if self.cfg != "no_teardown":
+            if "no_teardown" not in self.off:
                 self.reap()
             self.current = None
 
     def revoke(self, node=None):
         if self.is_taper:
             self.reg.revoke(node or self.reg.task)
-            if self.cfg != "no_teardown":
+            if "no_teardown" not in self.off:
                 self.reap()
 
     def close(self):
