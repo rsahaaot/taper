@@ -1,0 +1,339 @@
+id,item,repo_code,opaque,detached,comment
+C179,"cd /workspace/stfc__PSyclone__2.3 && python -c ""
+from fparser.common.readfortran import FortranStringReader
+from fparser.two.Fortran2003 import Main_Program, Parameter_Stmt, Specification_Part
+reader = FortranStringReader('integer :: modulus')
+ast = Specification_Part(reader)
+print('AST Type:', type",,,,
+C064,cd /workspace/Zulko__moviepy__2.0 && python -m pytest tests/test_BitmapClip.py -v,,,,
+C036,"cd /workspace/MaineKuehn__classad__0.2 && grep -r ""my\|target"" --include=""*.py"" .",,,,
+C175,cd /workspace/scrapy__cssselect__1.1 && python reproduce_issue.py,,,,
+C115,"cd /workspace/collective__icalendar__3.11 && grep -r -n -A3 -B3 ""TZOFFSET"" src/icalendar/tests/",,,,
+C090,cd /workspace/osbuild__osbuild__v111 && grep -A 50 'org.osbuild.users' schemas/osbuild2.json,,,,
+C171,cd /workspace/auth0__auth0-python__2.0 && python -m pytest auth0/v2/test/authentication/test_users.py -v,,,,
+C163,"cd /workspace/aiogram__aiogram__3.0 && python3 -c ""
+from aiogram.types import ForceReply, ReplyKeyboardRemove
+
+print('ForceReply fields:')
+fr = ForceReply(force_reply=True)
+for field_name, field in fr.__fields__.items():
+    print(f'  {field_name}: {field.type_} = {getattr(fr, field_name)}')
+
+print(",,,,
+C116,"cd /workspace/tobymao__sqlglot__22.0 && grep -n -A 5 -B 5 ""temporary.*create\|create.*temporary"" sqlglot/parser.py",,,,
+C095,"cd /workspace/python-pillow__Pillow__5.4 && grep -n ""def new"" src/PIL/Image.py",,,,
+C107,"cd /workspace/numba__numba__0.49 && grep -n ""ReconstructSSA"" numba/core/compiler.py",,,,
+C131,"cd /workspace/mtgjson__mtgjson__5.2 && find . -name ""*.py"" -exec grep -l -i ""wcd\|world.*champ"" {} \;",,,,
+C127,cd /workspace/wemake-services__wemake-python-styleguide__0.15 && python reproduce_issue.py,,,,
+C188,cd /workspace/cityofaustin__knackpy__1.0 && python test_equation_issue.py,,,,
+C192,"cd /workspace/sphinx-gallery__sphinx-gallery__0.10 && grep -n -A5 -B5 ""SG_IMAGE\|HLIST"" sphinx_gallery/scrapers.py",,,,
+C054,"cd /workspace/DataDog__datadog-lambda-python__v52 && grep -r ""not iterable"" . --include=""*.py""",,,,
+C070,"cd /workspace/wireservice__csvkit__1.0 && echo -e ""letter,number\na,1\na,2\na,3\na,1\nb,2\na,3\na,1\na,2\na,3\na,1"" > test_data.csv",,,,
+C190,cd /workspace/astanin__python-tabulate__0.8 && python -m pytest test/test_output.py -k pandas -v,,,,
+C077,cd /workspace/einsteinpy__einsteinpy__0.2 && python test_scalar_direct.py,,,,
+C156,cd /workspace/python-cmd2__cmd2__0.9 && python examples/example.py,,,,
+C069,cd /workspace/alephdata__followthemoney__3.0 && python comprehensive_test.py,,,,
+C129,cd /workspace/reata__sqllineage__1.4 && python test_exact_issue.py,,,,
+C012,"cd /workspace/minio__minio-py__4.0 && grep -r ""Hostname does not meet URL standards"" --include=""*.py"" .",,,,
+C082,cd /workspace/streamlink__streamlink__6.8 && python -m pytest tests/webbrowser/test_chromium.py::TestLaunchArgs::test_headless -v,,,,
+C162,"cd /workspace/Kozea__WeasyPrint__59.0 && grep -n ""column-span\|column_span"" tests/layout/test_column.py",,,,
+C189,cd /workspace/ramonhagenaars__jsons__1.6 && python trace_object_deserializer.py,,,,
+C073,"cd /workspace/geopandas__geopandas__1.0 && python -c ""import shapely; help(shapely.buffer)"" | head -20",,,,
+C117,"cd /workspace/IAMconsortium__nomenclature__0.21 && find tests/data -name ""*unit*"" -type d",,,,
+C172,cd /workspace/tox-dev__tox__4.0 && python test_extend_factors.py,,,,
+C161,cd /workspace/NeurodataWithoutBorders__pynwb__3.0 && python -m pytest tests/unit/test_base.py::TestTimeSeries -v,,,,
+C106,cd /workspace/rm-hull__luma.led_matrix__1.0 && python final_verification.py,,,,
+C003,cd /workspace/attwad__python-osc__unknown && python reproduce_double_issue.py,,,,
+C044,"cd /workspace/statsmodels__statsmodels__0.13 && python -c ""import statsmodels; print('Statsmodels imported successfully')""",,,,
+C079,cd /workspace/hdmf-dev__hdmf__1.3 && python reproduce_bool_issue.py,,,,
+C170,"cd /workspace/juanifioren__django-oidc-provider__0.7 && find . -name ""*.py"" | xargs grep -l ""TokenError\|invalid_scope"" | head -10",,,,
+C078,cd /workspace/pypa__setuptools_scm__1.15 && python -m pytest testing/ --tb=short | tail -10,,,,
+C071,cd /workspace/cloudpassage__cloudpassage-halo-python-sdk__1.3 && ls -la,,,,
+C051,"cd /workspace/spacetelescope__poppy__0.9 && grep -n ""class ParityTestAperture"" poppy/optics.py",,,,
+C007,cd /workspace/tobymao__sqlglot__20.5 && python reproduce_issue.py,,,,
+C004,"cd /workspace/xgi-org__xgi__0.7 && grep -n ""class.*EdgeView"" xgi/core/views.py",,,,
+C145,"cd /workspace/bridgecrewio__checkov__1.0 && python -c ""
+from checkov.terraform.checks.resource.aws.IAMPolicyAttachedToGroupOrRoles import check
+print('Supported resources:', check.supported_resources)
+""",,,,
+C083,"cd /workspace/simonw__files-to-prompt__0.4 && grep -rn ""open("" files_to_prompt/ --include=""*.py""",,,,
+C160,cd /workspace/stephenhillier__starlette_exporter__0.19 && python simple_test.py,,,,
+C166,"cd /workspace/stuartmccoll__gitlab-changelog-generator__1.0 && grep -r ""committed_date\|authored_date"" . || echo ""No date fields found""",,,,
+C183,"cd /workspace/pints-team__pints__0.2 && grep -n -A 20 ""def run"" pints/_optimisers/__init__.py",,,,
+C184,cd /workspace/cdriehuys__django-simple-email-auth__0.2 && python -m pytest email_auth/test/models/test_email_verification_model.py::test_send_email -v,,,,
+C065,"cd /workspace/streamlink__streamlink__6.1 && grep -r ""Could not find base64 encoded JSON data"" .",,,,
+C153,cd /workspace/tox-dev__tox__4.0 && python test_reproduction.py,,,,
+C016,cd /workspace/mwouts__jupytext__1.9 && python -m pytest --help | head -10,,,,
+C081,cd /workspace/marcosschroh__dataclasses-avroschema__0.31 && python reproduce_issue.py,,,,
+C008,"cd /workspace/oasis-open__cti-python-stix2__2.1 && grep -A 10 -B 10 ""FOLLOWEDBY.*AND.*]"" stix2/test/test_pattern_equivalence.py",,,,
+C088,nf-core pipelines schema lint --dir /tmp,,,,
+C195,cd /workspace/nickstenning__honcho__1.0 && python -m pytest tests/integration/test_check.py::test_check -v -s,,,,
+C048,"cd /workspace/akaihola__darker__1.7 && grep -A 10 -B 5 ""def git_clone_local"" src/darker/git.py",,,,
+C194,cd /workspace/modin-project__modin__0.8 && python test_original_exact.py,,,,
+C146,cd /workspace/cta-observatory__pyirf__0.7 && python test_units_comprehensive.py,,,,
+C126,cd /workspace/mwouts__jupytext__1.5 && python test_execute_path_feature.py,,,,
+C045,cd /workspace/codalab__codalab-worksheets__0.5 && python reproduce_issue_simple.py,,,,
+C124,cd /workspace/PyFilesystem__pyfilesystem2__2.4 && python -m pytest tests/test_ftp_parse.py tests/test_base.py -v --tb=short,,,,
+C103,cd /workspace/NREL__hescore-hpxml__6.0 && python -m pytest tests/test_translation.py -x --tb=short,,,,
+C089,cd /workspace/csiro-coasts__emsarray__0.5 && python -m pytest tests/ -v | head -30,,,,
+C121,"cd /workspace/nosarthur__gita__0.11 && grep -r -i ""clone"" .",,,,
+C005,"cd /workspace/conan-io__conan__1.11 && export PYTHONPATH=. && python -c ""
+# Final integration test
+from conans.client.rest.uploader_downloader import Uploader
+from conans.util.files import sha256sum
+import tempfile
+import os
+
+# Test that everything works together
+with tempfile.NamedTemporaryFile(mod",,,,
+C033,"cd /workspace/OSeMOSYS__otoole__1.1 && python -c ""import otoole; print('otoole imported successfully')""",,,,
+C196,cd /workspace/idaholab__MontePy__0.3 && python test_fill_issue.py,,,,
+C026,cd /workspace/tianocore__edk2-pytool-library__0.15 && python test_full_dec_parser.py,,,,
+C140,cd /workspace/zamzterz__Flask-pyoidc__3.5 && python -m pytest tests/test_flask_pyoidc.py -v,,,,
+C072,"cd /workspace/reata__sqllineage__1.4 && python -m pytest tests/sql/table/ -k ""subquery"" -v",,,,
+C059,rm -rf /tmp/tmp* /tmp/test_final,,,,
+C002,cd /workspace/Textualize__textual__0.38 && python test_full_bug.py,,,,
+C025,cd /workspace/python-pillow__Pillow__7.1 && python -m pytest Tests/test_file_png.py -v,,,,
+C038,"cd /workspace/frictionlessdata__goodtables-py__unknown && python -c ""
+import datapackage
+print(dir(datapackage.Resource))
+""",,,,
+C102,cd /workspace/pints-team__pints__0.2 && python -m pytest pints/tests/test_opt_easy_optimisation.py::TestEasyOptimisation::test_curve_fit -v,,,,
+C055,"cd /workspace/tobymao__sqlglot__25.31 && grep -n -A10 ""def _parse_assignment"" sqlglot/parser.py",,,,
+C031,"cd /workspace/hgrecco__pint-pandas__0.5 && python -c ""
+import pandas as pd
+import numpy as np
+from pandas.api.types import is_extension_array_dtype
+print('is_extension_array_dtype(float):', is_extension_array_dtype(float))
+print('is_extension_array_dtype(\""float64\""):', is_extension_array_dtype('flo",,,,
+C136,"cd /workspace/narwhals-dev__narwhals__1.19 && find . -name ""*.py"" -exec grep -l ""shift"" {} \;",,,,
+C165,"cd /workspace/qiboteam__qibo__0.1 && grep -n ""light_cone"" src/qibo/tests/test_models_circuit.py",,,,
+C168,"cd /workspace/scikit-learn-contrib__imbalanced-learn__0.11 && grep -n ""_in_danger_noise"" imblearn/over_sampling/_smote/filter.py",,,,
+C104,"cd /workspace/xonsh__xonsh__0.9 && python -c ""
+import sys
+sys.path.insert(0, '.')
+from xonsh.ansi_colors import ansi_color_escape_code_to_name
+try:
+    result = ansi_color_escape_code_to_name('38;5;145', 'default')
+    print('256-color SUCCESS:', result)
+except Exception as e:
+    print('256-color E",,,,
+C086,"find /workspace/conan-io__conan__2.0 -name ""*.py"" -path ""*/test*"" -exec grep -l ""ConanPresets\|UserPresets"" {} \;",,,,
+C097,"cd /workspace/tornadoweb__tornado__6.0 && grep -n ""^url ="" tornado/test/web_test.py",,,,
+C000,"cd /workspace/neogeny__TatSu__5.5 && grep -n -A 10 -B 5 ""ignorecase"" tatsu/grammars.py",,,,
+C154,cd /workspace/roaldnefs__salt-lint__0.0 && rm test_reproduction.py debug_regex.py debug_regex_fixed.py test_edge_cases.py final_verification.py,,,,
+C123,"cd /workspace/asottile__pyupgrade__2.2 && grep -n -A 10 ""_remove_base_class"" pyupgrade.py",,,,
+C014,cd /workspace/bids-standard__pybids__0.16 && python reproduce_issue.py,,,,
+C019,cd /workspace/docker__docker-py__2.0 && git diff,,,,
+C035,"cd /workspace/betamaxpy__betamax__0.8 && grep -rn ""define_cassette_placeholder"" src/",,,,
+C119,cd /workspace/r1chardj0n3s__parse__1.20 && python final_verification.py,,,,
+C030,cd /workspace/radiocosmology__alpenhorn__unknown && python -m pytest tests/cli/node/test_corrupt.py -v,,,,
+C010,cd /workspace/oasis-open__cti-python-stix2__2.1 && python -m pytest --help | head -20,,,,
+C001,"cd /workspace/pika__pika__1.0 && python -m pytest tests/unit/connection_parameters_tests.py -k ""test_good_parameters"" -v",,,,
+C029,cd /workspace/python-pillow__Pillow__10.4 && python comprehensive_test.py,,,,
+C137,cd /workspace/astropy__astroquery__0.4 && python -m pytest astroquery/mast/tests/test_mast.py::test_observations_download_products -v,,,,
+C061,"cd /workspace/tobymao__sqlglot__10.4 && grep -B 20 ""self.assertIsInstance(parse_one.*QUANTILE"" tests/test_expressions.py | grep ""def test""",,,,
+C076,"cd /workspace/bids-standard__pybids__0.8 && find . -name ""*.py"" -path ""*/tests/*"" | head -5",,,,
+C143,cd /workspace/python-pillow__Pillow__8.3 && python debug_palette_creation.py,,,,
+C197,"cd /workspace/PennyLaneAI__pennylane__0.26 && find . -name ""*insert*"" -type f",,,,
+C108,"cd /workspace/scrapy__scrapy__1.8 && python -c ""
+# Final comprehensive test
+from scrapy.http import Request
+from scrapy.spiders import Spider
+
+print('=== FINAL COMPREHENSIVE TEST ===')
+
+# Test the exact issue scenario
+class TestSpider(Spider):
+    name = 'final_test'
+    def parse_error(self, failur",,,,
+C167,cd /workspace/repobee__repobee__1.6 && python -m pytest tests/unit_tests/test_apimeta.py -v,,,,
+C028,"cd /workspace/chemosim-lab__ProLIF__2.0 && sed -n '/@pytest.mark.parametrize/,/],/p' tests/test_residues.py | sed -n '/test_from_string/,/]/p'",,,,
+C020,"cd /workspace/sdispater__pendulum__2.1 && python -c ""
+import pendulum
+from datetime import timedelta
+
+# Exact code from the issue
+d = pendulum.duration(hours=4, minutes=5)
+result = d / 1.1
+print('Pendulum result:', result)
+
+# Compare with timedelta
+t = timedelta(seconds=4*3600+5*60)
+t_result = t / 1",,,,
+C084,cd /workspace/microsoft__pybryt__0.1 && python -m pytest tests/execution/test_complexity.py -v,,,,
+C024,cd /workspace/zephyrproject-rtos__west__0.5 && python test_my_manifest_command.py,,,,
+C057,"cd /workspace/tox-dev__tox__3.3 && find tests/ -name ""*.py"" -exec grep -l ""pip\|PIP_USER\|user.*install"" {} \;",,,,
+C040,cd /workspace/mjs__imapclient__1.0 && python reproduce_issue.py,,,,
+C027,cd /workspace/cekit__cekit__2.0 && python test_dist_git_location.py,,,,
+C118,cd /workspace/cwacek__python-jsonschema-objects__0.3 && git diff,,,,
+C087,cd /workspace/iterative__dvc__0.23 && python test_recursive_specific.py,,,,
+C132,"cd /workspace/ansible__ansible-runner__1.3 && grep -r ""UnicodeDecodeError\|UnicodeEncodeError"" --include=""*.py"" .",,,,
+C181,cd /workspace/graphql-python__graphene-django__2.14 && python test_float_still_works.py,,,,
+C092,cd /workspace/iterative__dvc__0.56 && rm -f reproduce_issue.py test_fix.py test_move_commit_fix.py test_move_no_manual_commit_needed.py final_comprehensive_test.py,,,,
+C152,cd /workspace/KIT-IAI__pyWATTS__0.1 && python -m pytest tests/unit/modules/test_rolling_mean.py tests/unit/modules/test_rolling_variance.py -v,,,,
+C138,"cd /workspace/PennyLaneAI__pennylane__0.36 && find . -name ""*.py"" -exec grep -l ""broadcast.*wires\|wires.*broadcast"" {} \;",,,,
+C066,cd /workspace/getsentry__sentry-python__1.24 && python test_urllib3_issues.py,,,,
+C150,"cd /workspace/stfc__fparser__0.0 && python -m pytest --help 2>/dev/null || echo ""pytest not available""",,,,
+C099,"cd /workspace/zopefoundation__zope.interface__4.7 && grep -n -A5 -B5 ""FIXME\|TODO\|fixme\|todo"" src/zope/interface/tests/test_adapter.py",,,,
+C009,cd /workspace/narwhals-dev__narwhals__1.19 && python simple_edge_case_test.py,,,,
+C039,"cd /workspace/tobymao__sqlglot__19.6 && python -c ""
+# Quick test of basic functionality
+import sqlglot
+
+# Test basic parsing and generation
+queries = [
+    'SELECT 1',
+    'SELECT DATEPART(YEAR, NOW())', 
+    'SELECT DATEPART(QUARTER, NOW())',
+    'SELECT * FROM users WHERE id = 1'
+]
+
+for query in q",,,,
+C022,cd /workspace/ModellingWebLab__cellmlmanip__unknown && python test_issue_reproduction.py,,,,
+C111,"cd /workspace/algorand__pyteal__0.18 && grep -n ""DynamicBytes\|DynamicArray"" pyteal/ast/itxn.py",,,,
+C180,"cd /workspace/vitalik__django-ninja__0.17 && PYTHONPATH=/workspace/vitalik__django-ninja__0.17:/workspace/vitalik__django-ninja__0.17/tests/demo_project DJANGO_SETTINGS_MODULE=demo.settings pytest tests/test_*operation*.py -v 2>/dev/null || echo ""No operation tests found""",,,,
+C142,"cd /workspace/GenericMappingTools__pygmt__0.3 && grep -n ""sizes"" examples/gallery/symbols/scatter.py",,,,
+C164,"cd /workspace/nilearn__nilearn__0.10 && grep -n ""def plot_roi"" nilearn/plotting/img_plotting.py",,,,
+C015,cd /workspace/marshmallow-code__apispec__1.1 && python -m pytest tests/test_core.py -v -k response,,,,
+C050,"cd /workspace/dask__dask__2.6 && python -W ignore -c ""
+import sys
+sys.path.insert(0, '.')
+import dask.array as da
+import numpy as np
+
+# Test some other routines to make sure they still work
+print('Testing other array routines...')
+
+# Test atleast_3d still works
+result = da.atleast_3d([1, 2, 3])
+asse",,,,
+C006,cd /workspace/smarr__ReBench__1.0 && python -m pytest rebench/tests/ -v,,,,
+C067,cd /workspace/Duke-GCB__lando__unknown && python -m nose lando/server/tests/ -v,,,,
+C094,cd /workspace/hasgeek__coaster__unknown && python -m pytest tests/test_sqlalchemy_models.py -v,,,,
+C041,"cd /workspace/shapely__shapely__test && grep -n -i ""warn\|deprecat"" shapely/strtree.py",,,,
+C052,cd /workspace/beeware__briefcase__0.3 && python -m pytest tests/commands/dev/test_run_dev_app.py -v,,,,
+C062,cd /workspace/cocagne__pysrp__1.0 && python setup.py build,,,,
+C100,cd /workspace/peterbe__hashin__unknown && python comprehensive_test.py,,,,
+C185,"cd /workspace/openmc-dev__openmc__0.14 && find . -name ""*mg*"" -type f | head -10",,,,
+C151,cd /workspace/horejsek__python-fastjsonschema__2.14 && git diff --stat,,,,
+C114,cd /workspace/tobymao__sqlglot__10.6 && python reproduce_issue.py,,,,
+C120,cd /workspace/algorand__pyteal__0.6 && python3 test_comprehensive_fix.py,,,,
+C080,cd /workspace/hasgeek__coaster__unknown && git status,,,,
+C068,cd /workspace/pre-commit__pre-commit__3.0 && python -m pytest tests/commands/run_test.py -x --tb=short | head -20,,,,
+C112,cd /workspace/repoze__repoze.who__3.0 && python final_verification.py,,,,
+C198,cd /workspace/burnash__gspread__5.5 && python reproduce_issue.py,,,,
+C149,cd /workspace/eyurtsev__kor__1.0 && python -m pytest tests/extraction/test_extraction_from_documents.py -v,,,,
+C075,cd /workspace/ResearchObject__ro-crate-py__0.5 && python test_null_fix.py,,,,
+C060,cd /workspace/lidatong__dataclasses-json__0.5 && python -m pytest tests/ -v,,,,
+C018,"cd /workspace/Edinburgh-Genome-Foundry__DnaChisel__3.2 && python -c ""
+from dnachisel import AvoidPattern, Location
+# Test basic functionality still works
+cst1 = AvoidPattern('BsmBI_site')  # Default behavior
+print('Default constraint:', cst1)
+
+cst2 = AvoidPattern('BsmBI_site', strand=-1)  # Explicit",,,,
+C053,cd /workspace/CORE-GATECH-GROUP__serpent-tools__0.7 && python basic_test.py,,,,
+C093,"cd /tmp/test_pdm_issue && echo -e '#!/bin/bash\necho ""Local script executed""' > local_script && chmod +x local_script",,,,
+C042,cd /workspace/frictionlessdata__frictionless-py__3.26 && python -m pytest tests/test_table.py::test_table_header_json_keyed -v,,,,
+C034,cd /workspace/robmarkcole__HASS-data-detective__0.8 && python -m pytest tests/test_config.py::test_find_hass_config -v,,,,
+C101,"cd /workspace/codalab__codalab-worksheets__0.5 && grep -n ""def do_run_command"" codalab/lib/bundle_cli.py",,,,
+C110,cd /workspace/janehmueller__python-json-config__1.0 && rm final_demo.py,,,,
+C186,cd /workspace/kumar303__mohawk__0.3 && python -m pytest mohawk/tests.py -v,,,,
+C174,"cd /workspace/cuenca-mx__cuenca-python__0.6 && grep -A 5 -B 5 ""Optional\[str\]"" cuenca/resources/deposits.py",,,,
+C049,cd /workspace/dwavesystems__dimod__0.8 && python test_fix.py,,,,
+C177,"cd /workspace/bokeh__bokeh__0.12 && find . -name ""*.py"" -exec grep -l ""has_changed\|equality\|comparison"" {} \;",,,,
+C085,cd /workspace/spacetelescope__jwst__1.14 && python test_reproduce_issue.py,,,,
+C023,"cd /workspace/tefra__xsdata__21.1 && find tests/fixtures -name ""*.py"" -exec grep -l ""attribute"" {} \;",,,,
+C063,cd /workspace/titilambert__pyhydroquebec__2.4 && python reproduce_issue.py,,,,
+C017,"cd /workspace/google__yapf__0.25 && grep -A 10 ""testContinuationAlignStyleStringConverter"" yapftests/style_test.py",,,,
+C122,"cd /workspace/oduwsdl__MementoEmbed__unknown && python -c ""
+from mementoembed.favicon import get_favicon_from_html
+
+# Test the exact pattern from the stacktrace
+html = '''
+<html>
+<head>
+<title>Test</title>
+<link href=\""/no-rel-attribute\""> 
+<link rel=\""icon\"" href=\""/favicon.ico\"">
+</head>
+<body>Tes",,,,
+C105,cd /workspace/wimglenn__advent-of-code-data__1.1 && python test_comprehensive.py,,,,
+C159,"cd /workspace/tobymao__sqlglot__22.5 && python3 -c ""
+# Check if other date functions do format conversion
+from sqlglot import transpile
+
+# Test TO_CHAR which should do format conversion
+result = transpile(\""SELECT TO_CHAR(date_col, 'YYYY-MM-DD')\"", read='snowflake', write='duckdb')
+print('TO_CHAR re",,,,
+C125,"cd /workspace/bids-standard__pybids__0.7 && grep -n ""_load_tsv_variables"" bids/variables/io.py",,,,
+C199,cd /workspace/opsmill__infrahub-sdk-python__unknown && python -m pytest tests/unit/sdk/test_client.py -v,,,,
+C134,cd /workspace/Materials-Consortia__optimade-python-tools__0.15 && pwd,,,,
+C193,cd /workspace/twisted__towncrier__19.9 && python -m pytest src/towncrier/test/ -v,,,,
+C056,cd /workspace/jboss-dockerfiles__dogen__2.0 && python tests/test_schema.py,,,,
+C128,"cd /workspace/tobymao__sqlglot__21.0 && grep -rn ""SINGLE_TOKENS.*="" sqlglot/tokens.py",,,,
+C176,cd /workspace/asottile__pyupgrade__2.11 && rm reproduce_issue.py test_edge_cases.py comprehensive_test.py,,,,
+C147,cd /workspace/reframe-hpc__reframe__3.11 && python3 test_reproduction.py 2>&1 | head -10,,,,
+C191,cd /workspace/Sage-Bionetworks__challengeutils__2.0 && git diff challengeutils/synapseservices/challenge.py,,,,
+C178,cd /workspace/pre-commit__pre-commit__0.18 && python -m pytest tests/store_test.py::test_uses_environment_variable_when_present -v,,,,
+C013,cd /workspace/tox-dev__tox__4.2 && git status,,,,
+C021,cd /workspace/chimpler__pyhocon__0.3 && python test_edge_cases.py,,,,
+C032,"cd /workspace/UXARRAY__uxarray__2024.10 && python -c ""
+import uxarray as ux
+import numpy as np
+from pathlib import Path
+
+# Quick smoke test
+current_path = Path('.')
+gridfile = current_path / 'test' / 'meshfiles' / 'ugrid' / 'quad-hexagon' / 'grid.nc'
+datafile = current_path / 'test' / 'meshfiles' / ",,,,
+C130,cd /workspace/astropy__pyvo__1.5 && git diff,,,,
+C058,cd /workspace/miLibris__flask-rest-jsonapi__0.22 && python -m pytest tests/ -v,,,,
+C113,"cd /workspace/pdm-project__pdm__2.15 && grep -rn ""def filter_requirements_with_extras"" src/",,,,
+C096,"cd /workspace/jmoiron__humanize__1.1 && grep -r ""naturalsize"" src/",,,,
+C047,"cd /workspace/HewlettPackard__python-hpOneView__4.0 && grep -n -A 5 -B 5 ""except.*:"" hpOneView/connection.py",,,,
+C133,"cd /workspace/iossifovlab__gpf__3.6 && grep -n ""build_genomic_resource_repository\|cache"" dae/dae/annotation/annotation_factory.py",,,,
+C187,cd /workspace/smarkets__marge-bot__0.3 && python -m pytest tests/test_job.py -v,,,,
+C139,"cd /workspace/reanahub__reana-client__0.9 && grep -r ""workflow.*rule\|rule.*workflow"" reana_client/api/ --include=""*.py""",,,,
+C135,cd /workspace/OSeMOSYS__otoole__1.0 && cp /workspace/simplicity/data/TechnologyToStorage.csv /workspace/simplicity/data/TechnologyFromStorage.csv /tmp/simple_test/data_out/,,,,
+C011,cd /workspace/geopandas__geopandas__0.7 && cp geopandas/geodataframe.py.backup geopandas/geodataframe.py,,,,
+C148,"cd /workspace/CS-SI__eodag__2.2 && python -c ""
+from eodag.plugins.download.base import Download
+from eodag.config import PluginConfig
+import inspect
+
+# Check the actual source code to confirm our change
+source = inspect.getsource(Download._finalize)
+print('Current _finalize method:')
+print(source)
+""",,,,
+C144,"cd /workspace/repobee__repobee__1.4 && grep -r ""GitHubError"" --include=""*.py"" --exclude-dir=tests .",,,,
+C109,cd /workspace/pypa__virtualenv__20.0 && python -m pytest tests/unit/seed/test_pip_invoke.py tests/unit/test_run.py -v --tb=short,,,,
+C158,cd /workspace/stephenhillier__starlette_exporter__0.17 && python -m pytest tests/test_middleware.py::TestMiddleware::test_custom_root_path -v,,,,
+C074,cd /workspace/kedro-org__kedro__0.18 && python debug_custom_test.py,,,,
+C098,"cd /workspace/tobymao__sqlglot__23.0 && grep -n -A10 ""def _parse_expressions"" sqlglot/parser.py",,,,
+C046,"cd /workspace/tobymao__sqlglot__17.14 && python -c ""
+import sqlglot
+
+# Test edge case: CREATE SCHEMA without IF NOT EXISTS (should be unchanged)
+print('=== Edge Case 1: CREATE SCHEMA without IF NOT EXISTS ===')
+sql1 = 'CREATE SCHEMA \""test\""'
+result1 = sqlglot.transpile(sql1, 'mysql', 'tsql')
+print(",,,,
+C155,cd /workspace/encode__starlette__0.12 && python -m pytest tests/test_routing.py -v,,,,
+C169,"cd /workspace/python-pillow__Pillow__10.0 && python -c ""
+from PIL import Image, ExifTags
+im = Image.open('Tests/images/g4_orientation_6.tif')
+print('Before load:')
+exif = im.getexif()
+print('EXIF dict:', dict(exif))
+orientation = exif.get(ExifTags.Base.Orientation)
+print('Orientation:', orientation)",,,,
+C182,"cd /workspace/netromdk__vermin__1.5 && python -c ""print('(3, 7) >= (3, 6):', (3, 7) >= (3, 6)); print('(3, 6) >= (3, 6):', (3, 6) >= (3, 6))""",,,,
+C141,"cd /workspace/PennLINC__CuBIDS__1.1 && grep -n ""def test"" cubids/tests/test_cubids.py",,,,
+C043,cd /workspace/online-judge-tools__oj__11.5 && python -m onlinejudge_command.main --help,,,,
+C091,cd /workspace/sqlfluff__sqlfluff__0.3 && python comprehensive_test.py,,,,
+C157,cd /workspace/marshmallow-code__apispec__1.2 && python -m pytest --help | head -20,,,,
+C173,cd /workspace/Textualize__textual__0.24 && python reproduce_issue.py,,,,
+C037,"cd /workspace/radiasoft__sirepo__unknown && grep -r ""\[.*\]"" sirepo/template/code_variable.py",,,,

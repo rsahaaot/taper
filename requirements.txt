@@ -1,0 +1,11 @@
+agentdojo==0.1.35
+hypothesis==6.179.0
+matplotlib==3.11.2
+mini-swe-agent==3.1.0
+numpy==2.6.0
+pytest==9.2.0
+scipy==1.18.1
+# E7 to E11 only
+datasets==5.2.0
+pyarrow==27.0.0
+swebench==5.0.2

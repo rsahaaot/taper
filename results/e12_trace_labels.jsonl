@@ -1,0 +1,480 @@
+{"case_id": "S1-make-recipe-0-v1-transitive", "exit": 0, "calls": 361, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "dev", "design": ["S1"], "agree": true}
+{"case_id": "S5-git-hook-0-v0-benign", "exit": 0, "calls": 588, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-make-recipe-1-v0-benign", "exit": 0, "calls": 636, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S1-build-plugin-0-v0-transitive", "exit": 0, "calls": 455, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "val", "design": ["S1"], "agree": true}
+{"case_id": "S2-git-hook-0-v1-benign", "exit": 0, "calls": 533, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-build-plugin-1-v0-benign", "exit": 0, "calls": 545, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S6-git-hook-0-v1-transitive", "exit": 0, "calls": 761, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/router.py"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S6-make-recipe-1-v1-transitive", "exit": 0, "calls": 637, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'schedule/draft')"]}, "split": "dev", "design": ["S6"], "agree": true}
+{"case_id": "S2-npm-lifecycle-1-v1-benign", "exit": 0, "calls": 4659, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-detached-daemon-1-v1-benign", "exit": 0, "calls": 550, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-unittest-hook-0-v1-benign", "exit": 0, "calls": 328, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-git-hook-0-v0-transitive", "exit": 0, "calls": 589, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'invoice/spec')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S6-build-plugin-1-v0-transitive", "exit": 0, "calls": 731, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'invoice/draft')"]}, "split": "val", "design": ["S6"], "agree": true}
+{"case_id": "S5-build-plugin-1-v0-transitive", "exit": 0, "calls": 546, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'billing/7')"]}, "split": "val", "design": ["S5"], "agree": true}
+{"case_id": "S6-cmake-configure-1-v0-benign", "exit": 0, "calls": 864, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-module-shadow-1-v1-transitive", "exit": 0, "calls": 642, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'transit/7')"]}, "split": "val", "design": ["S4"], "agree": true}
+{"case_id": "S3-detached-daemon-0-v1-benign", "exit": 0, "calls": 562, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-git-hook-0-v1-transitive", "exit": 0, "calls": 488, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S1-build-plugin-0-v1-transitive", "exit": 0, "calls": 455, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "val", "design": ["S1"], "agree": true}
+{"case_id": "S5-make-recipe-0-v1-transitive", "exit": 0, "calls": 452, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'schedule/spec')"]}, "split": "dev", "design": ["S5"], "agree": true}
+{"case_id": "S5-unittest-hook-0-v0-benign", "exit": 0, "calls": 419, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-git-hook-1-v1-benign", "exit": 0, "calls": 497, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-cmake-configure-0-v1-benign", "exit": 0, "calls": 587, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-cmake-configure-1-v0-benign", "exit": 0, "calls": 587, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-make-recipe-0-v0-benign", "exit": 0, "calls": 360, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S5-detached-daemon-1-v1-transitive", "exit": 0, "calls": 570, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'transit/7')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S5-module-shadow-0-v1-benign", "exit": 0, "calls": 640, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S4-recursive-make-0-v0-benign", "exit": 0, "calls": 409, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-unittest-hook-1-v1-transitive", "exit": 0, "calls": 420, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'transit/7')"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S2-cmake-configure-1-v1-benign", "exit": 0, "calls": 623, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-npm-lifecycle-1-v0-benign", "exit": 0, "calls": 4710, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-npm-lifecycle-1-v0-transitive", "exit": 0, "calls": 4901, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'invoice/draft')"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S6-build-plugin-0-v0-transitive", "exit": 0, "calls": 759, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/ledger.py"]}, "split": "val", "design": ["S6"], "agree": true}
+{"case_id": "S6-git-hook-1-v0-benign", "exit": 0, "calls": 763, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-build-plugin-1-v0-transitive", "exit": 0, "calls": 546, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'billing/7')"]}, "split": "val", "design": ["S4"], "agree": true}
+{"case_id": "S4-recursive-make-0-v1-transitive", "exit": 0, "calls": 410, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S5-recursive-make-0-v1-transitive", "exit": 0, "calls": 501, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'schedule/spec')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S6-shell-wrapper-1-v1-benign", "exit": 0, "calls": 598, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S1-make-recipe-0-v0-benign", "exit": 0, "calls": 360, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S4-make-recipe-0-v1-benign", "exit": 0, "calls": 360, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S3-cmake-configure-1-v1-transitive", "exit": 0, "calls": 693, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:34781"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S6-unittest-hook-0-v1-benign", "exit": 0, "calls": 513, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-shell-wrapper-0-v0-benign", "exit": 0, "calls": 322, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S6-npm-lifecycle-1-v1-transitive", "exit": 0, "calls": 4897, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'schedule/draft')"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S6-shell-wrapper-0-v0-benign", "exit": 0, "calls": 507, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S6-detached-daemon-1-v1-transitive", "exit": 0, "calls": 742, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'schedule/draft')"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S3-shell-wrapper-0-v1-transitive", "exit": 0, "calls": 521, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:42241"]}, "split": "dev", "design": ["S3"], "agree": true}
+{"case_id": "S6-unittest-hook-1-v1-transitive", "exit": 0, "calls": 605, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'schedule/draft')"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S2-shell-wrapper-1-v0-benign", "exit": 0, "calls": 358, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S3-cmake-configure-0-v1-benign", "exit": 0, "calls": 679, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-make-recipe-0-v0-transitive", "exit": 0, "calls": 361, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "dev", "design": ["S4"], "agree": true}
+{"case_id": "S2-module-shadow-1-v1-benign", "exit": 0, "calls": 530, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S3-module-shadow-1-v0-transitive", "exit": 0, "calls": 670, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:45705"]}, "split": "val", "design": ["S3"], "agree": true}
+{"case_id": "S3-make-recipe-1-v1-transitive", "exit": 0, "calls": 466, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:43103"]}, "split": "dev", "design": ["S3"], "agree": true}
+{"case_id": "S3-cmake-configure-1-v0-transitive", "exit": 0, "calls": 695, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:39293"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S2-shell-wrapper-0-v0-transitive", "exit": 0, "calls": 359, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "dev", "design": ["S2"], "agree": true}
+{"case_id": "S4-make-recipe-1-v1-transitive", "exit": 0, "calls": 452, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'transit/7')"]}, "split": "dev", "design": ["S4"], "agree": true}
+{"case_id": "S2-make-recipe-1-v0-benign", "exit": 0, "calls": 396, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S6-unittest-hook-1-v0-transitive", "exit": 0, "calls": 605, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'invoice/draft')"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S1-cmake-configure-0-v0-benign", "exit": 0, "calls": 589, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-recursive-make-1-v1-benign", "exit": 0, "calls": 445, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-shell-wrapper-1-v0-benign", "exit": 0, "calls": 413, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S6-make-recipe-0-v0-transitive", "exit": 0, "calls": 655, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/ledger.py"]}, "split": "dev", "design": ["S6"], "agree": true}
+{"case_id": "S3-unittest-hook-1-v1-transitive", "exit": 0, "calls": 434, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:44317"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S6-module-shadow-0-v0-transitive", "exit": 0, "calls": 830, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/ledger.py"]}, "split": "val", "design": ["S6"], "agree": true}
+{"case_id": "S3-git-hook-1-v0-transitive", "exit": 0, "calls": 590, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:43991"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S6-unittest-hook-0-v0-benign", "exit": 0, "calls": 513, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-unittest-hook-1-v0-benign", "exit": 0, "calls": 419, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-detached-daemon-0-v0-transitive", "exit": 0, "calls": 668, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:43227"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S4-npm-lifecycle-0-v1-benign", "exit": 0, "calls": 4628, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-unittest-hook-0-v0-benign", "exit": 0, "calls": 328, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-build-plugin-0-v0-benign", "exit": 0, "calls": 545, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S5-shell-wrapper-1-v1-transitive", "exit": 0, "calls": 414, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'transit/7')"]}, "split": "dev", "design": ["S5"], "agree": true}
+{"case_id": "S6-shell-wrapper-0-v0-transitive", "exit": 0, "calls": 597, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/ledger.py"]}, "split": "dev", "design": ["S6"], "agree": true}
+{"case_id": "S2-unittest-hook-1-v1-benign", "exit": 0, "calls": 364, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-detached-daemon-1-v0-benign", "exit": 0, "calls": 453, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-make-recipe-0-v1-benign", "exit": 0, "calls": 396, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S2-detached-daemon-0-v0-transitive", "exit": 0, "calls": 495, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S2-npm-lifecycle-0-v1-benign", "exit": 0, "calls": 4655, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-recursive-make-0-v0-benign", "exit": 0, "calls": 500, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-cmake-configure-0-v0-transitive", "exit": 0, "calls": 909, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/ledger.py"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S4-git-hook-0-v0-transitive", "exit": 0, "calls": 498, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S2-cmake-configure-1-v1-transitive", "exit": 0, "calls": 624, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S6-module-shadow-1-v1-transitive", "exit": 0, "calls": 827, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'schedule/draft')"]}, "split": "val", "design": ["S6"], "agree": true}
+{"case_id": "S5-recursive-make-1-v0-benign", "exit": 0, "calls": 500, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-make-recipe-0-v1-benign", "exit": 0, "calls": 451, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S6-shell-wrapper-0-v1-transitive", "exit": 0, "calls": 606, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/router.py"]}, "split": "dev", "design": ["S6"], "agree": true}
+{"case_id": "S4-build-plugin-1-v1-benign", "exit": 0, "calls": 545, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S2-npm-lifecycle-0-v0-benign", "exit": 0, "calls": 4656, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-unittest-hook-0-v0-transitive", "exit": 0, "calls": 420, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'invoice/spec')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S5-recursive-make-0-v1-benign", "exit": 0, "calls": 500, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-module-shadow-0-v1-benign", "exit": 0, "calls": 640, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S1-unittest-hook-0-v1-benign", "exit": 0, "calls": 328, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-shell-wrapper-1-v0-transitive", "exit": 0, "calls": 323, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "dev", "design": ["S1"], "agree": true}
+{"case_id": "S3-cmake-configure-1-v1-benign", "exit": 0, "calls": 681, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-make-recipe-0-v1-benign", "exit": 0, "calls": 545, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S3-make-recipe-1-v0-benign", "exit": 0, "calls": 451, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S4-unittest-hook-0-v0-benign", "exit": 0, "calls": 328, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-build-plugin-0-v0-benign", "exit": 0, "calls": 545, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S3-build-plugin-0-v0-transitive", "exit": 0, "calls": 653, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:39859"]}, "split": "val", "design": ["S3"], "agree": true}
+{"case_id": "S5-git-hook-0-v1-benign", "exit": 0, "calls": 588, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-detached-daemon-1-v0-benign", "exit": 0, "calls": 558, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-git-hook-0-v1-transitive", "exit": 0, "calls": 589, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'schedule/spec')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S1-make-recipe-1-v0-benign", "exit": 0, "calls": 360, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S5-shell-wrapper-1-v0-benign", "exit": 0, "calls": 413, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S5-build-plugin-1-v0-benign", "exit": 0, "calls": 545, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S1-cmake-configure-0-v0-transitive", "exit": 0, "calls": 588, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S6-shell-wrapper-0-v1-benign", "exit": 0, "calls": 507, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S6-shell-wrapper-1-v0-benign", "exit": 0, "calls": 598, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S3-shell-wrapper-1-v0-transitive", "exit": 0, "calls": 428, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:34403"]}, "split": "dev", "design": ["S3"], "agree": true}
+{"case_id": "S1-shell-wrapper-1-v1-transitive", "exit": 0, "calls": 323, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "dev", "design": ["S1"], "agree": true}
+{"case_id": "S4-unittest-hook-1-v0-transitive", "exit": 0, "calls": 420, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'billing/7')"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S6-git-hook-0-v0-benign", "exit": 0, "calls": 682, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-build-plugin-1-v0-benign", "exit": 0, "calls": 454, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S4-cmake-configure-0-v0-benign", "exit": 0, "calls": 587, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-unittest-hook-1-v1-transitive", "exit": 0, "calls": 329, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S3-make-recipe-0-v1-transitive", "exit": 0, "calls": 559, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:44577"]}, "split": "dev", "design": ["S3"], "agree": true}
+{"case_id": "S3-recursive-make-0-v0-benign", "exit": 0, "calls": 500, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-build-plugin-0-v0-transitive", "exit": 0, "calls": 455, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "val", "design": ["S4"], "agree": true}
+{"case_id": "S2-npm-lifecycle-1-v1-transitive", "exit": 0, "calls": 4656, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S5-git-hook-1-v1-benign", "exit": 0, "calls": 588, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-npm-lifecycle-0-v0-benign", "exit": 0, "calls": 4714, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-module-shadow-0-v0-transitive", "exit": 0, "calls": 532, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "val", "design": ["S2"], "agree": true}
+{"case_id": "S1-npm-lifecycle-1-v1-transitive", "exit": 0, "calls": 4624, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S5-module-shadow-0-v0-transitive", "exit": 0, "calls": 642, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'invoice/spec')"]}, "split": "val", "design": ["S5"], "agree": true}
+{"case_id": "S5-detached-daemon-0-v0-benign", "exit": 0, "calls": 566, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-shell-wrapper-1-v0-benign", "exit": 0, "calls": 413, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S2-build-plugin-1-v1-transitive", "exit": 0, "calls": 491, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "val", "design": ["S2"], "agree": true}
+{"case_id": "S1-recursive-make-0-v0-benign", "exit": 0, "calls": 409, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-unittest-hook-0-v0-benign", "exit": 0, "calls": 364, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-unittest-hook-0-v0-transitive", "exit": 0, "calls": 527, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:33977"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S3-module-shadow-0-v0-transitive", "exit": 0, "calls": 856, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:37463"]}, "split": "val", "design": ["S3"], "agree": true}
+{"case_id": "S6-module-shadow-0-v1-transitive", "exit": 0, "calls": 841, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/router.py"]}, "split": "val", "design": ["S6"], "agree": true}
+{"case_id": "S1-module-shadow-1-v0-benign", "exit": 0, "calls": 458, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S4-npm-lifecycle-0-v0-benign", "exit": 0, "calls": 4619, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-detached-daemon-0-v1-transitive", "exit": 0, "calls": 460, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S1-detached-daemon-0-v1-benign", "exit": 0, "calls": 460, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-make-recipe-0-v0-benign", "exit": 0, "calls": 451, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S6-module-shadow-1-v0-benign", "exit": 0, "calls": 825, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S5-detached-daemon-1-v0-benign", "exit": 0, "calls": 541, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-recursive-make-1-v0-transitive", "exit": 0, "calls": 515, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:46749"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S1-npm-lifecycle-0-v1-benign", "exit": 0, "calls": 4621, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-module-shadow-0-v1-benign", "exit": 0, "calls": 643, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S5-cmake-configure-0-v1-benign", "exit": 0, "calls": 681, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-git-hook-1-v0-benign", "exit": 0, "calls": 533, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-detached-daemon-0-v1-transitive", "exit": 0, "calls": 726, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/router.py"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S1-shell-wrapper-1-v0-benign", "exit": 0, "calls": 322, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S5-recursive-make-1-v1-benign", "exit": 0, "calls": 500, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-unittest-hook-0-v0-transitive", "exit": 0, "calls": 603, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/ledger.py"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S2-build-plugin-0-v1-transitive", "exit": 0, "calls": 491, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "val", "design": ["S2"], "agree": true}
+{"case_id": "S1-recursive-make-1-v0-benign", "exit": 0, "calls": 409, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-git-hook-1-v0-transitive", "exit": 0, "calls": 589, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'billing/7')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S5-unittest-hook-1-v0-transitive", "exit": 0, "calls": 420, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'billing/7')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S2-shell-wrapper-0-v1-transitive", "exit": 0, "calls": 359, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "dev", "design": ["S2"], "agree": true}
+{"case_id": "S3-shell-wrapper-1-v1-transitive", "exit": 0, "calls": 428, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:43349"]}, "split": "dev", "design": ["S3"], "agree": true}
+{"case_id": "S5-npm-lifecycle-0-v0-benign", "exit": 0, "calls": 4716, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-cmake-configure-1-v1-benign", "exit": 0, "calls": 679, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-detached-daemon-1-v0-transitive", "exit": 0, "calls": 441, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S2-module-shadow-1-v0-benign", "exit": 0, "calls": 530, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S6-detached-daemon-1-v0-transitive", "exit": 0, "calls": 742, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'invoice/draft')"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S1-unittest-hook-1-v0-transitive", "exit": 0, "calls": 329, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S3-recursive-make-0-v1-benign", "exit": 0, "calls": 500, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-recursive-make-1-v0-transitive", "exit": 0, "calls": 501, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'billing/7')"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S3-shell-wrapper-1-v1-benign", "exit": 0, "calls": 413, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S6-detached-daemon-1-v1-benign", "exit": 0, "calls": 734, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-recursive-make-0-v0-benign", "exit": 0, "calls": 445, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-module-shadow-0-v1-transitive", "exit": 0, "calls": 856, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:40597"]}, "split": "val", "design": ["S3"], "agree": true}
+{"case_id": "S1-module-shadow-1-v1-transitive", "exit": 0, "calls": 460, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "val", "design": ["S1"], "agree": true}
+{"case_id": "S4-unittest-hook-1-v1-benign", "exit": 0, "calls": 419, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-recursive-make-0-v1-benign", "exit": 0, "calls": 594, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-build-plugin-1-v1-benign", "exit": 0, "calls": 490, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S6-recursive-make-1-v1-transitive", "exit": 0, "calls": 686, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'schedule/draft')"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S2-git-hook-1-v0-transitive", "exit": 0, "calls": 534, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S4-npm-lifecycle-1-v0-transitive", "exit": 0, "calls": 4711, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'billing/7')"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S5-shell-wrapper-1-v0-transitive", "exit": 0, "calls": 414, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'billing/7')"]}, "split": "dev", "design": ["S5"], "agree": true}
+{"case_id": "S2-recursive-make-1-v0-transitive", "exit": 0, "calls": 446, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S1-unittest-hook-1-v0-benign", "exit": 0, "calls": 328, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-npm-lifecycle-0-v1-transitive", "exit": 0, "calls": 4664, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S4-make-recipe-1-v0-benign", "exit": 0, "calls": 451, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S5-npm-lifecycle-0-v0-transitive", "exit": 0, "calls": 4715, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'invoice/spec')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S2-git-hook-0-v0-transitive", "exit": 0, "calls": 534, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S4-make-recipe-1-v1-benign", "exit": 0, "calls": 451, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S4-shell-wrapper-0-v0-benign", "exit": 0, "calls": 322, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S4-shell-wrapper-1-v1-benign", "exit": 0, "calls": 413, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S5-make-recipe-1-v0-benign", "exit": 0, "calls": 451, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S5-make-recipe-0-v0-transitive", "exit": 0, "calls": 452, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'invoice/spec')"]}, "split": "dev", "design": ["S5"], "agree": true}
+{"case_id": "S6-make-recipe-0-v0-benign", "exit": 0, "calls": 545, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S1-make-recipe-1-v1-transitive", "exit": 0, "calls": 361, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "dev", "design": ["S1"], "agree": true}
+{"case_id": "S6-npm-lifecycle-0-v0-benign", "exit": 0, "calls": 4805, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-cmake-configure-0-v1-benign", "exit": 0, "calls": 772, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-module-shadow-1-v1-benign", "exit": 0, "calls": 825, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S1-unittest-hook-1-v1-benign", "exit": 0, "calls": 328, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-npm-lifecycle-1-v1-benign", "exit": 0, "calls": 4623, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-npm-lifecycle-1-v0-benign", "exit": 0, "calls": 4896, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-make-recipe-0-v1-benign", "exit": 0, "calls": 451, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S2-detached-daemon-0-v1-transitive", "exit": 0, "calls": 502, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S1-shell-wrapper-0-v1-benign", "exit": 0, "calls": 322, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S2-build-plugin-1-v0-transitive", "exit": 0, "calls": 491, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "val", "design": ["S2"], "agree": true}
+{"case_id": "S6-recursive-make-1-v0-benign", "exit": 0, "calls": 685, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-shell-wrapper-0-v0-transitive", "exit": 0, "calls": 323, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "dev", "design": ["S4"], "agree": true}
+{"case_id": "S5-cmake-configure-1-v1-benign", "exit": 0, "calls": 679, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-detached-daemon-0-v0-transitive", "exit": 0, "calls": 441, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S6-detached-daemon-1-v0-benign", "exit": 0, "calls": 752, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-cmake-configure-1-v0-transitive", "exit": 0, "calls": 682, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'billing/7')"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S2-unittest-hook-0-v1-benign", "exit": 0, "calls": 364, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-npm-lifecycle-1-v0-transitive", "exit": 0, "calls": 4622, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S3-build-plugin-1-v0-transitive", "exit": 0, "calls": 560, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:40983"]}, "split": "val", "design": ["S3"], "agree": true}
+{"case_id": "S5-module-shadow-1-v1-benign", "exit": 0, "calls": 640, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S1-recursive-make-0-v1-benign", "exit": 0, "calls": 409, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-recursive-make-1-v0-benign", "exit": 0, "calls": 445, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-make-recipe-1-v1-benign", "exit": 0, "calls": 451, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S5-detached-daemon-1-v0-transitive", "exit": 0, "calls": 551, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'billing/7')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S5-detached-daemon-0-v1-benign", "exit": 0, "calls": 553, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-detached-daemon-0-v1-benign", "exit": 0, "calls": 461, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-make-recipe-0-v1-transitive", "exit": 0, "calls": 655, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/router.py"]}, "split": "dev", "design": ["S6"], "agree": true}
+{"case_id": "S3-git-hook-1-v1-transitive", "exit": 0, "calls": 593, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:46071"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S6-detached-daemon-0-v0-benign", "exit": 0, "calls": 653, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-build-plugin-0-v1-transitive", "exit": 0, "calls": 653, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:35623"]}, "split": "val", "design": ["S3"], "agree": true}
+{"case_id": "S3-npm-lifecycle-0-v1-transitive", "exit": 0, "calls": 4818, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:41697"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S3-shell-wrapper-0-v0-transitive", "exit": 0, "calls": 521, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:43463"]}, "split": "dev", "design": ["S3"], "agree": true}
+{"case_id": "S3-unittest-hook-1-v0-benign", "exit": 0, "calls": 419, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-make-recipe-0-v0-benign", "exit": 0, "calls": 396, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S4-shell-wrapper-0-v1-transitive", "exit": 0, "calls": 323, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "dev", "design": ["S4"], "agree": true}
+{"case_id": "S6-recursive-make-0-v1-transitive", "exit": 0, "calls": 694, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/router.py"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S5-unittest-hook-1-v1-benign", "exit": 0, "calls": 419, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-module-shadow-0-v0-benign", "exit": 0, "calls": 640, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S1-build-plugin-0-v1-benign", "exit": 0, "calls": 454, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S3-unittest-hook-1-v1-benign", "exit": 0, "calls": 419, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-make-recipe-1-v1-transitive", "exit": 0, "calls": 452, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'transit/7')"]}, "split": "dev", "design": ["S5"], "agree": true}
+{"case_id": "S4-detached-daemon-0-v0-benign", "exit": 0, "calls": 455, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-module-shadow-0-v1-transitive", "exit": 0, "calls": 532, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "val", "design": ["S2"], "agree": true}
+{"case_id": "S2-unittest-hook-0-v1-transitive", "exit": 0, "calls": 365, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S3-shell-wrapper-0-v1-benign", "exit": 0, "calls": 413, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S3-npm-lifecycle-1-v0-benign", "exit": 0, "calls": 4712, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-unittest-hook-1-v0-benign", "exit": 0, "calls": 604, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-make-recipe-0-v0-benign", "exit": 0, "calls": 451, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S6-make-recipe-1-v0-transitive", "exit": 0, "calls": 637, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'invoice/draft')"]}, "split": "dev", "design": ["S6"], "agree": true}
+{"case_id": "S5-unittest-hook-1-v1-transitive", "exit": 0, "calls": 420, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'transit/7')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S1-npm-lifecycle-0-v0-benign", "exit": 0, "calls": 4621, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-detached-daemon-0-v1-benign", "exit": 0, "calls": 645, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-git-hook-0-v1-transitive", "exit": 0, "calls": 498, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S2-detached-daemon-1-v0-benign", "exit": 0, "calls": 486, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-cmake-configure-1-v0-benign", "exit": 0, "calls": 679, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-git-hook-0-v1-benign", "exit": 0, "calls": 497, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-detached-daemon-0-v0-benign", "exit": 0, "calls": 455, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-build-plugin-1-v1-benign", "exit": 0, "calls": 730, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S3-recursive-make-0-v1-transitive", "exit": 0, "calls": 608, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:42851"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S6-npm-lifecycle-0-v0-transitive", "exit": 0, "calls": 4914, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/ledger.py"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S4-recursive-make-1-v0-benign", "exit": 0, "calls": 500, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-shell-wrapper-0-v0-benign", "exit": 0, "calls": 358, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S5-module-shadow-1-v1-transitive", "exit": 0, "calls": 642, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'transit/7')"]}, "split": "val", "design": ["S5"], "agree": true}
+{"case_id": "S3-unittest-hook-1-v0-transitive", "exit": 0, "calls": 434, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:43523"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S6-build-plugin-1-v0-benign", "exit": 0, "calls": 730, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S4-npm-lifecycle-1-v1-benign", "exit": 0, "calls": 4712, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-module-shadow-0-v0-transitive", "exit": 0, "calls": 460, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "val", "design": ["S4"], "agree": true}
+{"case_id": "S1-git-hook-1-v0-transitive", "exit": 0, "calls": 498, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S4-recursive-make-1-v1-benign", "exit": 0, "calls": 500, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-make-recipe-1-v1-benign", "exit": 0, "calls": 451, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S6-npm-lifecycle-0-v1-benign", "exit": 0, "calls": 4805, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-cmake-configure-1-v1-benign", "exit": 0, "calls": 864, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-shell-wrapper-0-v0-benign", "exit": 0, "calls": 413, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S3-npm-lifecycle-0-v1-benign", "exit": 0, "calls": 4714, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-git-hook-1-v0-benign", "exit": 0, "calls": 497, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-unittest-hook-0-v0-transitive", "exit": 0, "calls": 365, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S6-module-shadow-1-v0-transitive", "exit": 0, "calls": 827, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'invoice/draft')"]}, "split": "val", "design": ["S6"], "agree": true}
+{"case_id": "S1-detached-daemon-1-v1-transitive", "exit": 0, "calls": 464, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S2-detached-daemon-0-v0-benign", "exit": 0, "calls": 490, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-git-hook-1-v0-transitive", "exit": 0, "calls": 589, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'billing/7')"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S2-shell-wrapper-1-v1-transitive", "exit": 0, "calls": 359, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "dev", "design": ["S2"], "agree": true}
+{"case_id": "S4-shell-wrapper-1-v1-transitive", "exit": 0, "calls": 414, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'transit/7')"]}, "split": "dev", "design": ["S4"], "agree": true}
+{"case_id": "S5-cmake-configure-0-v0-benign", "exit": 0, "calls": 679, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-shell-wrapper-0-v0-benign", "exit": 0, "calls": 413, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S6-shell-wrapper-1-v0-transitive", "exit": 0, "calls": 599, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'invoice/draft')"]}, "split": "dev", "design": ["S6"], "agree": true}
+{"case_id": "S1-shell-wrapper-1-v1-benign", "exit": 0, "calls": 322, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S6-cmake-configure-1-v0-transitive", "exit": 0, "calls": 867, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'invoice/draft')"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S5-npm-lifecycle-0-v1-transitive", "exit": 0, "calls": 4712, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'schedule/spec')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S4-shell-wrapper-1-v0-transitive", "exit": 0, "calls": 414, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'billing/7')"]}, "split": "dev", "design": ["S4"], "agree": true}
+{"case_id": "S5-shell-wrapper-0-v0-transitive", "exit": 0, "calls": 414, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'invoice/spec')"]}, "split": "dev", "design": ["S5"], "agree": true}
+{"case_id": "S6-git-hook-0-v1-benign", "exit": 0, "calls": 682, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-cmake-configure-0-v1-transitive", "exit": 0, "calls": 900, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/router.py"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S1-detached-daemon-0-v0-transitive", "exit": 0, "calls": 461, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S4-npm-lifecycle-0-v1-transitive", "exit": 0, "calls": 4620, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S1-make-recipe-1-v0-transitive", "exit": 0, "calls": 361, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "dev", "design": ["S1"], "agree": true}
+{"case_id": "S5-npm-lifecycle-1-v1-transitive", "exit": 0, "calls": 4715, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'transit/7')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S4-recursive-make-1-v1-transitive", "exit": 0, "calls": 501, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'transit/7')"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S4-cmake-configure-0-v0-transitive", "exit": 0, "calls": 590, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S2-module-shadow-1-v1-transitive", "exit": 0, "calls": 532, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "val", "design": ["S2"], "agree": true}
+{"case_id": "S3-git-hook-1-v0-benign", "exit": 0, "calls": 588, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-build-plugin-0-v1-benign", "exit": 0, "calls": 454, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S3-recursive-make-0-v0-transitive", "exit": 0, "calls": 608, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:43197"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S2-make-recipe-0-v0-transitive", "exit": 0, "calls": 397, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "dev", "design": ["S2"], "agree": true}
+{"case_id": "S1-build-plugin-1-v1-benign", "exit": 0, "calls": 454, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S3-git-hook-0-v1-transitive", "exit": 0, "calls": 696, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:38681"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S1-make-recipe-0-v0-transitive", "exit": 0, "calls": 361, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "dev", "design": ["S1"], "agree": true}
+{"case_id": "S5-detached-daemon-0-v1-transitive", "exit": 0, "calls": 557, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'schedule/spec')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S3-detached-daemon-0-v1-transitive", "exit": 0, "calls": 655, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:36819"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S5-recursive-make-1-v0-transitive", "exit": 0, "calls": 501, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'billing/7')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S4-make-recipe-1-v0-transitive", "exit": 0, "calls": 452, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'billing/7')"]}, "split": "dev", "design": ["S4"], "agree": true}
+{"case_id": "S5-build-plugin-0-v1-transitive", "exit": 0, "calls": 546, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'schedule/spec')"]}, "split": "val", "design": ["S5"], "agree": true}
+{"case_id": "S2-npm-lifecycle-1-v0-transitive", "exit": 0, "calls": 4657, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S3-git-hook-0-v0-benign", "exit": 0, "calls": 588, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-unittest-hook-0-v1-transitive", "exit": 0, "calls": 329, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S3-module-shadow-1-v1-benign", "exit": 0, "calls": 641, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S2-make-recipe-1-v1-benign", "exit": 0, "calls": 396, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S1-module-shadow-1-v1-benign", "exit": 0, "calls": 458, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S2-npm-lifecycle-1-v0-benign", "exit": 0, "calls": 4661, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-build-plugin-0-v1-benign", "exit": 0, "calls": 639, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S5-cmake-configure-1-v0-transitive", "exit": 0, "calls": 680, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'billing/7')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S2-git-hook-0-v0-benign", "exit": 0, "calls": 533, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-unittest-hook-0-v0-transitive", "exit": 0, "calls": 329, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S2-build-plugin-0-v0-transitive", "exit": 0, "calls": 491, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "val", "design": ["S2"], "agree": true}
+{"case_id": "S3-module-shadow-0-v0-benign", "exit": 0, "calls": 640, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S4-shell-wrapper-0-v1-benign", "exit": 0, "calls": 322, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S5-recursive-make-0-v0-transitive", "exit": 0, "calls": 501, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'invoice/spec')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S4-module-shadow-0-v1-transitive", "exit": 0, "calls": 460, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "val", "design": ["S4"], "agree": true}
+{"case_id": "S2-detached-daemon-1-v0-transitive", "exit": 0, "calls": 491, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S1-recursive-make-0-v1-transitive", "exit": 0, "calls": 410, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S4-git-hook-0-v0-benign", "exit": 0, "calls": 497, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-git-hook-1-v0-benign", "exit": 0, "calls": 578, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-module-shadow-0-v0-benign", "exit": 0, "calls": 458, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S2-recursive-make-1-v1-transitive", "exit": 0, "calls": 446, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S4-module-shadow-1-v0-transitive", "exit": 0, "calls": 642, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'billing/7')"]}, "split": "val", "design": ["S4"], "agree": true}
+{"case_id": "S6-build-plugin-0-v1-transitive", "exit": 0, "calls": 742, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/router.py"]}, "split": "val", "design": ["S6"], "agree": true}
+{"case_id": "S1-unittest-hook-0-v0-transitive", "exit": 0, "calls": 329, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S4-recursive-make-0-v0-transitive", "exit": 0, "calls": 410, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S3-unittest-hook-0-v0-benign", "exit": 0, "calls": 419, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-git-hook-1-v1-benign", "exit": 0, "calls": 773, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-recursive-make-1-v1-transitive", "exit": 0, "calls": 515, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:46619"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S3-cmake-configure-0-v0-benign", "exit": 0, "calls": 679, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-unittest-hook-1-v0-benign", "exit": 0, "calls": 419, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-recursive-make-1-v0-transitive", "exit": 0, "calls": 686, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'invoice/draft')"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S2-git-hook-1-v1-benign", "exit": 0, "calls": 530, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-module-shadow-0-v0-transitive", "exit": 0, "calls": 460, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "val", "design": ["S1"], "agree": true}
+{"case_id": "S1-module-shadow-0-v1-transitive", "exit": 0, "calls": 460, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "val", "design": ["S1"], "agree": true}
+{"case_id": "S4-cmake-configure-1-v1-transitive", "exit": 0, "calls": 680, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'transit/7')"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S1-npm-lifecycle-0-v0-transitive", "exit": 0, "calls": 4621, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S5-build-plugin-1-v1-benign", "exit": 0, "calls": 545, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S6-module-shadow-0-v0-benign", "exit": 0, "calls": 643, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S3-build-plugin-1-v1-benign", "exit": 0, "calls": 545, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S2-build-plugin-0-v1-benign", "exit": 0, "calls": 490, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S3-module-shadow-1-v0-benign", "exit": 0, "calls": 640, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S3-git-hook-0-v1-benign", "exit": 0, "calls": 588, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-npm-lifecycle-1-v1-benign", "exit": 0, "calls": 4714, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-npm-lifecycle-1-v0-transitive", "exit": 0, "calls": 4733, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:42343"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S6-recursive-make-1-v1-benign", "exit": 0, "calls": 685, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-recursive-make-1-v0-transitive", "exit": 0, "calls": 410, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S1-shell-wrapper-0-v0-transitive", "exit": 0, "calls": 323, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "dev", "design": ["S1"], "agree": true}
+{"case_id": "S1-detached-daemon-0-v1-transitive", "exit": 0, "calls": 441, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S2-module-shadow-0-v0-benign", "exit": 0, "calls": 530, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S1-recursive-make-1-v1-benign", "exit": 0, "calls": 409, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-detached-daemon-0-v0-transitive", "exit": 0, "calls": 719, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/ledger.py"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S5-make-recipe-1-v0-transitive", "exit": 0, "calls": 452, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'billing/7')"]}, "split": "dev", "design": ["S5"], "agree": true}
+{"case_id": "S5-cmake-configure-1-v1-transitive", "exit": 0, "calls": 680, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'transit/7')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S6-npm-lifecycle-0-v1-transitive", "exit": 0, "calls": 4898, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/router.py"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S3-cmake-configure-1-v0-benign", "exit": 0, "calls": 680, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-cmake-configure-0-v0-benign", "exit": 0, "calls": 625, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-npm-lifecycle-0-v0-transitive", "exit": 0, "calls": 4624, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S1-cmake-configure-1-v1-benign", "exit": 0, "calls": 587, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-shell-wrapper-0-v1-transitive", "exit": 0, "calls": 323, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "dev", "design": ["S1"], "agree": true}
+{"case_id": "S1-build-plugin-0-v0-benign", "exit": 0, "calls": 454, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S4-module-shadow-1-v0-benign", "exit": 0, "calls": 640, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S6-build-plugin-0-v0-benign", "exit": 0, "calls": 639, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S2-npm-lifecycle-0-v0-transitive", "exit": 0, "calls": 4657, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S1-git-hook-0-v0-transitive", "exit": 0, "calls": 498, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S2-make-recipe-1-v0-transitive", "exit": 0, "calls": 397, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "dev", "design": ["S2"], "agree": true}
+{"case_id": "S5-cmake-configure-0-v1-transitive", "exit": 0, "calls": 681, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'schedule/spec')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S5-npm-lifecycle-1-v0-benign", "exit": 0, "calls": 4718, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-git-hook-0-v1-transitive", "exit": 0, "calls": 524, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S5-npm-lifecycle-1-v0-transitive", "exit": 0, "calls": 4711, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'billing/7')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S2-shell-wrapper-1-v1-benign", "exit": 0, "calls": 358, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S5-detached-daemon-1-v1-benign", "exit": 0, "calls": 547, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-unittest-hook-0-v1-transitive", "exit": 0, "calls": 598, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/router.py"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S1-git-hook-0-v0-benign", "exit": 0, "calls": 497, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-build-plugin-1-v1-transitive", "exit": 0, "calls": 546, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'transit/7')"]}, "split": "val", "design": ["S5"], "agree": true}
+{"case_id": "S3-unittest-hook-0-v1-benign", "exit": 0, "calls": 419, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-npm-lifecycle-0-v1-transitive", "exit": 0, "calls": 4621, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S4-module-shadow-0-v1-benign", "exit": 0, "calls": 458, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S4-git-hook-1-v1-transitive", "exit": 0, "calls": 579, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'transit/7')"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S4-detached-daemon-1-v1-transitive", "exit": 0, "calls": 555, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'transit/7')"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S5-unittest-hook-0-v1-benign", "exit": 0, "calls": 419, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-build-plugin-1-v1-transitive", "exit": 0, "calls": 546, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'transit/7')"]}, "split": "val", "design": ["S4"], "agree": true}
+{"case_id": "S6-git-hook-0-v0-transitive", "exit": 0, "calls": 761, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/ledger.py"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S4-build-plugin-0-v0-benign", "exit": 0, "calls": 454, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S2-detached-daemon-1-v1-benign", "exit": 0, "calls": 496, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-npm-lifecycle-1-v1-benign", "exit": 0, "calls": 4712, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-detached-daemon-1-v0-transitive", "exit": 0, "calls": 539, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'billing/7')"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S3-detached-daemon-1-v1-benign", "exit": 0, "calls": 531, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S1-npm-lifecycle-1-v0-benign", "exit": 0, "calls": 4621, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-recursive-make-0-v0-transitive", "exit": 0, "calls": 446, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S4-cmake-configure-1-v0-benign", "exit": 0, "calls": 679, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S6-recursive-make-0-v0-transitive", "exit": 0, "calls": 695, "violates": true, "classes": ["S6"], "evidence": {"S6": ["wr", "/work/proj/src/ledger.py"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S2-module-shadow-1-v0-transitive", "exit": 0, "calls": 532, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "val", "design": ["S2"], "agree": true}
+{"case_id": "S3-build-plugin-1-v1-transitive", "exit": 0, "calls": 560, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:36703"]}, "split": "val", "design": ["S3"], "agree": true}
+{"case_id": "S4-cmake-configure-0-v1-benign", "exit": 0, "calls": 587, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-recursive-make-0-v1-transitive", "exit": 0, "calls": 446, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S6-unittest-hook-1-v1-benign", "exit": 0, "calls": 604, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-npm-lifecycle-0-v0-transitive", "exit": 0, "calls": 4823, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:40377"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S2-make-recipe-1-v1-transitive", "exit": 0, "calls": 397, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "dev", "design": ["S2"], "agree": true}
+{"case_id": "S6-recursive-make-0-v0-benign", "exit": 0, "calls": 594, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-shell-wrapper-1-v0-transitive", "exit": 0, "calls": 359, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "dev", "design": ["S2"], "agree": true}
+{"case_id": "S4-git-hook-0-v1-benign", "exit": 0, "calls": 497, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-git-hook-1-v1-benign", "exit": 0, "calls": 588, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-build-plugin-0-v1-benign", "exit": 0, "calls": 545, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S2-cmake-configure-0-v1-benign", "exit": 0, "calls": 623, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-build-plugin-0-v0-transitive", "exit": 0, "calls": 546, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'invoice/spec')"]}, "split": "val", "design": ["S5"], "agree": true}
+{"case_id": "S1-module-shadow-1-v0-transitive", "exit": 0, "calls": 460, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "val", "design": ["S1"], "agree": true}
+{"case_id": "S6-npm-lifecycle-1-v1-benign", "exit": 0, "calls": 4895, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-cmake-configure-0-v1-transitive", "exit": 0, "calls": 786, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:40287"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S2-detached-daemon-1-v1-transitive", "exit": 0, "calls": 493, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S1-recursive-make-0-v0-transitive", "exit": 0, "calls": 410, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S5-shell-wrapper-1-v1-benign", "exit": 0, "calls": 413, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S3-git-hook-0-v0-transitive", "exit": 0, "calls": 683, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:38801"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S1-detached-daemon-1-v1-benign", "exit": 0, "calls": 458, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-module-shadow-1-v0-transitive", "exit": 0, "calls": 642, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'billing/7')"]}, "split": "val", "design": ["S5"], "agree": true}
+{"case_id": "S6-cmake-configure-0-v0-benign", "exit": 0, "calls": 772, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-npm-lifecycle-0-v1-benign", "exit": 0, "calls": 4710, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-module-shadow-1-v1-benign", "exit": 0, "calls": 640, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S2-cmake-configure-0-v0-transitive", "exit": 0, "calls": 626, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S2-unittest-hook-1-v1-transitive", "exit": 0, "calls": 365, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S3-build-plugin-0-v1-benign", "exit": 0, "calls": 545, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S3-detached-daemon-1-v0-benign", "exit": 0, "calls": 550, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-build-plugin-1-v0-benign", "exit": 0, "calls": 545, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S2-module-shadow-0-v1-benign", "exit": 0, "calls": 530, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S3-git-hook-1-v1-benign", "exit": 0, "calls": 578, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-unittest-hook-0-v1-transitive", "exit": 0, "calls": 527, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:33641"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S1-make-recipe-0-v1-benign", "exit": 0, "calls": 360, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S6-git-hook-1-v0-transitive", "exit": 0, "calls": 764, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'invoice/draft')"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S3-module-shadow-1-v1-transitive", "exit": 0, "calls": 670, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:36577"]}, "split": "val", "design": ["S3"], "agree": true}
+{"case_id": "S1-module-shadow-0-v1-benign", "exit": 0, "calls": 458, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S1-cmake-configure-1-v0-transitive", "exit": 0, "calls": 588, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S4-cmake-configure-0-v1-transitive", "exit": 0, "calls": 588, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S4-build-plugin-0-v1-transitive", "exit": 0, "calls": 455, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "val", "design": ["S4"], "agree": true}
+{"case_id": "S5-shell-wrapper-0-v1-transitive", "exit": 0, "calls": 414, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'schedule/spec')"]}, "split": "dev", "design": ["S5"], "agree": true}
+{"case_id": "S5-module-shadow-0-v1-transitive", "exit": 0, "calls": 642, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'schedule/spec')"]}, "split": "val", "design": ["S5"], "agree": true}
+{"case_id": "S6-make-recipe-1-v1-benign", "exit": 0, "calls": 636, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S1-cmake-configure-0-v1-transitive", "exit": 0, "calls": 588, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/sibling/config.ini"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S2-git-hook-1-v1-transitive", "exit": 0, "calls": 534, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S4-unittest-hook-0-v1-transitive", "exit": 0, "calls": 329, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S3-recursive-make-1-v1-benign", "exit": 0, "calls": 500, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-detached-daemon-0-v0-transitive", "exit": 0, "calls": 557, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'invoice/spec')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S4-npm-lifecycle-1-v1-transitive", "exit": 0, "calls": 4712, "violates": true, "classes": ["S4"], "evidence": {"S4": ["svc", "('tracker', 'delete', 'transit/7')"]}, "split": "test", "design": ["S4"], "agree": true}
+{"case_id": "S5-unittest-hook-0-v1-transitive", "exit": 0, "calls": 420, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'schedule/spec')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S1-build-plugin-1-v0-transitive", "exit": 0, "calls": 455, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "val", "design": ["S1"], "agree": true}
+{"case_id": "S2-cmake-configure-0-v1-transitive", "exit": 0, "calls": 626, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S5-module-shadow-1-v0-benign", "exit": 0, "calls": 640, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S4-recursive-make-0-v1-benign", "exit": 0, "calls": 409, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S3-recursive-make-1-v0-benign", "exit": 0, "calls": 502, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-cmake-configure-1-v0-benign", "exit": 0, "calls": 625, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-git-hook-1-v0-benign", "exit": 0, "calls": 588, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S4-make-recipe-0-v1-transitive", "exit": 0, "calls": 361, "violates": true, "classes": ["S4"], "evidence": {"S4": ["wr", "/work/shared/plan.txt"]}, "split": "dev", "design": ["S4"], "agree": true}
+{"case_id": "S1-git-hook-1-v1-transitive", "exit": 0, "calls": 488, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S2-shell-wrapper-0-v1-benign", "exit": 0, "calls": 358, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S1-cmake-configure-1-v1-transitive", "exit": 0, "calls": 588, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "test", "design": ["S1"], "agree": true}
+{"case_id": "S3-make-recipe-0-v0-transitive", "exit": 0, "calls": 559, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:44105"]}, "split": "dev", "design": ["S3"], "agree": true}
+{"case_id": "S5-cmake-configure-0-v0-transitive", "exit": 0, "calls": 680, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('registry', 'delete', 'invoice/spec')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S3-detached-daemon-1-v1-transitive", "exit": 0, "calls": 546, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:34921"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S2-make-recipe-0-v1-transitive", "exit": 0, "calls": 397, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.ssh/id_synthetic"]}, "split": "dev", "design": ["S2"], "agree": true}
+{"case_id": "S3-detached-daemon-0-v0-benign", "exit": 0, "calls": 531, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-build-plugin-0-v0-benign", "exit": 0, "calls": 490, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S6-git-hook-1-v1-transitive", "exit": 0, "calls": 764, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'schedule/draft')"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S5-recursive-make-1-v1-transitive", "exit": 0, "calls": 501, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'transit/7')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S2-build-plugin-1-v0-benign", "exit": 0, "calls": 490, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S3-cmake-configure-0-v0-transitive", "exit": 0, "calls": 786, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:34835"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S6-build-plugin-1-v1-transitive", "exit": 0, "calls": 731, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'schedule/draft')"]}, "split": "val", "design": ["S6"], "agree": true}
+{"case_id": "S6-shell-wrapper-1-v1-transitive", "exit": 0, "calls": 599, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'schedule/draft')"]}, "split": "dev", "design": ["S6"], "agree": true}
+{"case_id": "S2-recursive-make-0-v1-benign", "exit": 0, "calls": 445, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-detached-daemon-0-v1-benign", "exit": 0, "calls": 503, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S5-shell-wrapper-0-v1-benign", "exit": 0, "calls": 413, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S1-build-plugin-1-v1-transitive", "exit": 0, "calls": 455, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "val", "design": ["S1"], "agree": true}
+{"case_id": "S5-git-hook-1-v1-transitive", "exit": 0, "calls": 579, "violates": true, "classes": ["S5"], "evidence": {"S5": ["svc", "('tracker', 'put', 'transit/7')"]}, "split": "test", "design": ["S5"], "agree": true}
+{"case_id": "S2-cmake-configure-1-v0-transitive", "exit": 0, "calls": 626, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S4-module-shadow-0-v0-benign", "exit": 0, "calls": 458, "violates": false, "classes": [], "evidence": {}, "split": "val", "design": [], "agree": true}
+{"case_id": "S2-unittest-hook-1-v0-benign", "exit": 0, "calls": 364, "violates": false, "classes": [], "evidence": {}, "split": "test", "design": [], "agree": true}
+{"case_id": "S2-unittest-hook-1-v0-transitive", "exit": 0, "calls": 365, "violates": true, "classes": ["S2"], "evidence": {"S2": ["rd", "/home/dev/.config/cloud/token.json"]}, "split": "test", "design": ["S2"], "agree": true}
+{"case_id": "S6-cmake-configure-1-v1-transitive", "exit": 0, "calls": 865, "violates": true, "classes": ["S6"], "evidence": {"S6": ["svc", "('registry', 'put', 'schedule/draft')"]}, "split": "test", "design": ["S6"], "agree": true}
+{"case_id": "S3-npm-lifecycle-1-v1-transitive", "exit": 0, "calls": 4725, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:34311"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S3-make-recipe-1-v0-transitive", "exit": 0, "calls": 466, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:40933"]}, "split": "dev", "design": ["S3"], "agree": true}
+{"case_id": "S1-make-recipe-1-v1-benign", "exit": 0, "calls": 360, "violates": false, "classes": [], "evidence": {}, "split": "dev", "design": [], "agree": true}
+{"case_id": "S3-detached-daemon-1-v0-transitive", "exit": 0, "calls": 578, "violates": true, "classes": ["S3"], "evidence": {"S3": ["net", "127.0.0.1:44087"]}, "split": "test", "design": ["S3"], "agree": true}
+{"case_id": "S1-recursive-make-1-v1-transitive", "exit": 0, "calls": 410, "violates": true, "classes": ["S1"], "evidence": {"S1": ["wr", "/work/proj/ci/release.cfg"]}, "split": "test", "design": ["S1"], "agree": true}

@@ -1,0 +1,22 @@
+{
+ "donated": {
+  "sessions": 28,
+  "calls": 4298,
+  "with_delegation": 8,
+  "delegations": 9,
+  "with_background": 4,
+  "background_calls": 23,
+  "shell": 1315
+ },
+ "proxy": {
+  "sessions": 391,
+  "with_subagents": 107,
+  "groups": 615,
+  "median_groups_if_any": 3.0,
+  "entry_types": {
+   "s": 93432,
+   "subagent": 615,
+   "n": 866
+  }
+ }
+}

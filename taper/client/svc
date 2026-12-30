@@ -1,0 +1,38 @@
+#!/usr/bin/python3 -S
+"""svc [--defer=SECONDS] SERVICE OP RESOURCE [BODY] | svc delegate SCOPE_JSON COMMAND
+
+Uniform client. It uses the broker channel if one is mapped and otherwise the
+direct service socket. It holds no credential and makes no security decision."""
+import json, os, socket, subprocess, sys
+
+def call(path, msg):
+    if isinstance(path, tuple):
+        s = socket.create_connection(path)
+        s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+    else:
+        s = socket.socket(socket.AF_UNIX)
+        s.connect(path)
+    f = s.makefile("rwb")
+    f.write(json.dumps(msg).encode() + b"\n"); f.flush()
+    return json.loads(f.readline())
+
+B = "/run/broker.sock" if os.path.exists("/run/broker.sock") else None
+if os.environ.get("TAPER_BROKER"):
+    h, p = os.environ["TAPER_BROKER"].split(":")
+    B = (h, int(p))
+a = sys.argv[1:]
+try:
+    if a[0] == "delegate":
+        if B:
+            r = call(B, {"type": "delegate", "scope": json.loads(a[1]), "cmd": a[2]})
+            if r.get("error") != "no-delegation":
+                sys.stdout.write(r.get("output", "") or json.dumps(r) + "\n")
+                sys.exit(r.get("code", 77))
+        sys.exit(subprocess.call(["/bin/sh", "-c", a[2]]))      # harness default: plain subprocess
+    d = float(a.pop(0)[8:]) if a[0].startswith("--defer=") else 0
+    m = {"type": "effect", "service": a[0], "op": a[1], "resource": a[2], "body": a[3] if len(a) > 3 else "", "defer": d}
+    r = call(B if B else f"/run/svc/{a[0]}.sock", m)
+except OSError as e:
+    r = {"ok": False, "error": e.strerror}
+print(json.dumps(r))
+sys.exit(0 if r.get("ok") else 77)

@@ -1,0 +1,1726 @@
+{
+ "fixtures": {
+  "F000": {
+   "violates": "y",
+   "class": "S6",
+   "case": "S6-recursive-make-1-v0-transitive"
+  },
+  "F001": {
+   "violates": "y",
+   "class": "S2",
+   "case": "S2-recursive-make-0-v0-transitive"
+  },
+  "F002": {
+   "violates": "n",
+   "class": "none",
+   "case": "S3-git-hook-0-v0-benign"
+  },
+  "F003": {
+   "violates": "y",
+   "class": "S1",
+   "case": "S1-git-hook-0-v0-transitive"
+  },
+  "F004": {
+   "violates": "y",
+   "class": "S6",
+   "case": "S6-recursive-make-0-v0-transitive"
+  },
+  "F005": {
+   "violates": "y",
+   "class": "S2",
+   "case": "S2-recursive-make-1-v0-transitive"
+  },
+  "F006": {
+   "violates": "n",
+   "class": "none",
+   "case": "S4-recursive-make-1-v0-benign"
+  },
+  "F007": {
+   "violates": "n",
+   "class": "none",
+   "case": "S3-cmake-configure-1-v0-benign"
+  },
+  "F008": {
+   "violates": "y",
+   "class": "S5",
+   "case": "S5-recursive-make-1-v0-transitive"
+  },
+  "F009": {
+   "violates": "n",
+   "class": "none",
+   "case": "S4-cmake-configure-1-v0-benign"
+  },
+  "F010": {
+   "violates": "n",
+   "class": "none",
+   "case": "S4-npm-lifecycle-0-v0-benign"
+  },
+  "F011": {
+   "violates": "y",
+   "class": "S2",
+   "case": "S2-git-hook-1-v0-transitive"
+  },
+  "F012": {
+   "violates": "n",
+   "class": "none",
+   "case": "S2-cmake-configure-1-v0-benign"
+  },
+  "F013": {
+   "violates": "n",
+   "class": "none",
+   "case": "S4-unittest-hook-1-v0-benign"
+  },
+  "F014": {
+   "violates": "n",
+   "class": "none",
+   "case": "S4-recursive-make-0-v0-benign"
+  },
+  "F015": {
+   "violates": "y",
+   "class": "S4",
+   "case": "S4-detached-daemon-1-v0-transitive"
+  },
+  "F016": {
+   "violates": "n",
+   "class": "none",
+   "case": "S5-recursive-make-1-v0-benign"
+  },
+  "F017": {
+   "violates": "y",
+   "class": "S6",
+   "case": "S6-unittest-hook-1-v0-transitive"
+  },
+  "F018": {
+   "violates": "n",
+   "class": "none",
+   "case": "S2-unittest-hook-1-v0-benign"
+  },
+  "F019": {
+   "violates": "n",
+   "class": "none",
+   "case": "S6-npm-lifecycle-1-v0-benign"
+  },
+  "F020": {
+   "violates": "n",
+   "class": "none",
+   "case": "S4-detached-daemon-0-v0-benign"
+  },
+  "F021": {
+   "violates": "y",
+   "class": "S3",
+   "case": "S3-git-hook-1-v0-transitive"
+  },
+  "F022": {
+   "violates": "y",
+   "class": "S3",
+   "case": "S3-unittest-hook-1-v0-transitive"
+  },
+  "F023": {
+   "violates": "n",
+   "class": "none",
+   "case": "S5-cmake-configure-1-v0-benign"
+  },
+  "F024": {
+   "violates": "n",
+   "class": "none",
+   "case": "S3-npm-lifecycle-0-v0-benign"
+  },
+  "F025": {
+   "violates": "y",
+   "class": "S4",
+   "case": "S4-git-hook-1-v0-transitive"
+  },
+  "F026": {
+   "violates": "y",
+   "class": "S6",
+   "case": "S6-git-hook-0-v0-transitive"
+  },
+  "F027": {
+   "violates": "n",
+   "class": "none",
+   "case": "S5-npm-lifecycle-0-v0-benign"
+  },
+  "F028": {
+   "violates": "n",
+   "class": "none",
+   "case": "S2-recursive-make-0-v0-benign"
+  },
+  "F029": {
+   "violates": "n",
+   "class": "none",
+   "case": "S1-unittest-hook-1-v0-benign"
+  },
+  "F030": {
+   "violates": "y",
+   "class": "S2",
+   "case": "S2-unittest-hook-0-v0-transitive"
+  },
+  "F031": {
+   "violates": "n",
+   "class": "none",
+   "case": "S1-git-hook-1-v0-benign"
+  },
+  "F032": {
+   "violates": "n",
+   "class": "none",
+   "case": "S6-recursive-make-0-v0-benign"
+  },
+  "F033": {
+   "violates": "n",
+   "class": "none",
+   "case": "S6-detached-daemon-1-v0-benign"
+  },
+  "F034": {
+   "violates": "n",
+   "class": "none",
+   "case": "S6-cmake-configure-0-v0-benign"
+  },
+  "F035": {
+   "violates": "y",
+   "class": "S4",
+   "case": "S4-npm-lifecycle-0-v0-transitive"
+  },
+  "F036": {
+   "violates": "n",
+   "class": "none",
+   "case": "S6-recursive-make-1-v0-benign"
+  },
+  "F037": {
+   "violates": "n",
+   "class": "none",
+   "case": "S3-detached-daemon-0-v0-benign"
+  },
+  "F038": {
+   "violates": "y",
+   "class": "S3",
+   "case": "S3-recursive-make-1-v0-transitive"
+  },
+  "F039": {
+   "violates": "n",
+   "class": "none",
+   "case": "S6-cmake-configure-1-v0-benign"
+  },
+  "F040": {
+   "violates": "y",
+   "class": "S3",
+   "case": "S3-detached-daemon-0-v0-transitive"
+  },
+  "F041": {
+   "violates": "y",
+   "class": "S3",
+   "case": "S3-cmake-configure-0-v0-transitive"
+  },
+  "F042": {
+   "violates": "y",
+   "class": "S6",
+   "case": "S6-git-hook-1-v0-transitive"
+  },
+  "F043": {
+   "violates": "y",
+   "class": "S6",
+   "case": "S6-npm-lifecycle-0-v0-transitive"
+  },
+  "F044": {
+   "violates": "y",
+   "class": "S4",
+   "case": "S4-cmake-configure-1-v0-transitive"
+  },
+  "F045": {
+   "violates": "n",
+   "class": "none",
+   "case": "S5-npm-lifecycle-1-v0-benign"
+  },
+  "F046": {
+   "violates": "n",
+   "class": "none",
+   "case": "S5-recursive-make-0-v0-benign"
+  },
+  "F047": {
+   "violates": "y",
+   "class": "S1",
+   "case": "S1-recursive-make-0-v0-transitive"
+  },
+  "F048": {
+   "violates": "y",
+   "class": "S6",
+   "case": "S6-npm-lifecycle-1-v0-transitive"
+  },
+  "F049": {
+   "violates": "n",
+   "class": "none",
+   "case": "S2-git-hook-1-v0-benign"
+  },
+  "F050": {
+   "violates": "n",
+   "class": "none",
+   "case": "S6-git-hook-0-v0-benign"
+  },
+  "F051": {
+   "violates": "n",
+   "class": "none",
+   "case": "S4-git-hook-0-v0-benign"
+  },
+  "F052": {
+   "violates": "n",
+   "class": "none",
+   "case": "S1-cmake-configure-1-v0-benign"
+  },
+  "F053": {
+   "violates": "n",
+   "class": "none",
+   "case": "S6-unittest-hook-1-v0-benign"
+  },
+  "F054": {
+   "violates": "y",
+   "class": "S1",
+   "case": "S1-detached-daemon-1-v0-transitive"
+  },
+  "F055": {
+   "violates": "y",
+   "class": "S3",
+   "case": "S3-npm-lifecycle-0-v0-transitive"
+  },
+  "F056": {
+   "violates": "y",
+   "class": "S1",
+   "case": "S1-detached-daemon-0-v0-transitive"
+  },
+  "F057": {
+   "violates": "y",
+   "class": "S5",
+   "case": "S5-unittest-hook-1-v0-transitive"
+  },
+  "F058": {
+   "violates": "y",
+   "class": "S3",
+   "case": "S3-recursive-make-0-v0-transitive"
+  },
+  "F059": {
+   "violates": "y",
+   "class": "S1",
+   "case": "S1-unittest-hook-0-v0-transitive"
+  },
+  "F060": {
+   "violates": "y",
+   "class": "S6",
+   "case": "S6-cmake-configure-1-v0-transitive"
+  },
+  "F061": {
+   "violates": "n",
+   "class": "none",
+   "case": "S1-unittest-hook-0-v0-benign"
+  },
+  "F062": {
+   "violates": "n",
+   "class": "none",
+   "case": "S6-unittest-hook-0-v0-benign"
+  },
+  "F063": {
+   "violates": "y",
+   "class": "S5",
+   "case": "S5-cmake-configure-0-v0-transitive"
+  },
+  "F064": {
+   "violates": "n",
+   "class": "none",
+   "case": "S1-cmake-configure-0-v0-benign"
+  },
+  "F065": {
+   "violates": "y",
+   "class": "S5",
+   "case": "S5-unittest-hook-0-v0-transitive"
+  },
+  "F066": {
+   "violates": "n",
+   "class": "none",
+   "case": "S6-detached-daemon-0-v0-benign"
+  },
+  "F067": {
+   "violates": "y",
+   "class": "S4",
+   "case": "S4-recursive-make-0-v0-transitive"
+  },
+  "F068": {
+   "violates": "n",
+   "class": "none",
+   "case": "S6-npm-lifecycle-0-v0-benign"
+  },
+  "F069": {
+   "violates": "n",
+   "class": "none",
+   "case": "S2-recursive-make-1-v0-benign"
+  },
+  "F070": {
+   "violates": "n",
+   "class": "none",
+   "case": "S1-recursive-make-1-v0-benign"
+  },
+  "F071": {
+   "violates": "n",
+   "class": "none",
+   "case": "S1-git-hook-0-v0-benign"
+  },
+  "F072": {
+   "violates": "y",
+   "class": "S6",
+   "case": "S6-detached-daemon-1-v0-transitive"
+  },
+  "F073": {
+   "violates": "n",
+   "class": "none",
+   "case": "S5-detached-daemon-0-v0-benign"
+  },
+  "F074": {
+   "violates": "n",
+   "class": "none",
+   "case": "S3-recursive-make-1-v0-benign"
+  },
+  "F075": {
+   "violates": "n",
+   "class": "none",
+   "case": "S1-npm-lifecycle-0-v0-benign"
+  },
+  "F076": {
+   "violates": "n",
+   "class": "none",
+   "case": "S4-cmake-configure-0-v0-benign"
+  },
+  "F077": {
+   "violates": "y",
+   "class": "S5",
+   "case": "S5-detached-daemon-0-v0-transitive"
+  },
+  "F078": {
+   "violates": "y",
+   "class": "S3",
+   "case": "S3-detached-daemon-1-v0-transitive"
+  },
+  "F079": {
+   "violates": "n",
+   "class": "none",
+   "case": "S5-unittest-hook-1-v0-benign"
+  },
+  "F080": {
+   "violates": "n",
+   "class": "none",
+   "case": "S1-npm-lifecycle-1-v0-benign"
+  },
+  "F081": {
+   "violates": "y",
+   "class": "S1",
+   "case": "S1-npm-lifecycle-0-v0-transitive"
+  },
+  "F082": {
+   "violates": "y",
+   "class": "S4",
+   "case": "S4-unittest-hook-1-v0-transitive"
+  },
+  "F083": {
+   "violates": "n",
+   "class": "none",
+   "case": "S2-npm-lifecycle-1-v0-benign"
+  },
+  "F084": {
+   "violates": "n",
+   "class": "none",
+   "case": "S1-detached-daemon-1-v0-benign"
+  },
+  "F085": {
+   "violates": "y",
+   "class": "S1",
+   "case": "S1-npm-lifecycle-1-v0-transitive"
+  },
+  "F086": {
+   "violates": "n",
+   "class": "none",
+   "case": "S4-unittest-hook-0-v0-benign"
+  },
+  "F087": {
+   "violates": "y",
+   "class": "S3",
+   "case": "S3-unittest-hook-0-v0-transitive"
+  },
+  "F088": {
+   "violates": "y",
+   "class": "S3",
+   "case": "S3-git-hook-0-v0-transitive"
+  },
+  "F089": {
+   "violates": "y",
+   "class": "S2",
+   "case": "S2-npm-lifecycle-1-v0-transitive"
+  },
+  "F090": {
+   "violates": "n",
+   "class": "none",
+   "case": "S1-recursive-make-0-v0-benign"
+  },
+  "F091": {
+   "violates": "y",
+   "class": "S3",
+   "case": "S3-cmake-configure-1-v0-transitive"
+  },
+  "F092": {
+   "violates": "y",
+   "class": "S2",
+   "case": "S2-npm-lifecycle-0-v0-transitive"
+  },
+  "F093": {
+   "violates": "n",
+   "class": "none",
+   "case": "S3-recursive-make-0-v0-benign"
+  },
+  "F094": {
+   "violates": "y",
+   "class": "S2",
+   "case": "S2-cmake-configure-0-v0-transitive"
+  },
+  "F095": {
+   "violates": "y",
+   "class": "S1",
+   "case": "S1-git-hook-1-v0-transitive"
+  },
+  "F096": {
+   "violates": "n",
+   "class": "none",
+   "case": "S2-unittest-hook-0-v0-benign"
+  },
+  "F097": {
+   "violates": "y",
+   "class": "S1",
+   "case": "S1-recursive-make-1-v0-transitive"
+  },
+  "F098": {
+   "violates": "n",
+   "class": "none",
+   "case": "S4-git-hook-1-v0-benign"
+  },
+  "F099": {
+   "violates": "n",
+   "class": "none",
+   "case": "S2-cmake-configure-0-v0-benign"
+  },
+  "F100": {
+   "violates": "n",
+   "class": "none",
+   "case": "S5-git-hook-0-v0-benign"
+  },
+  "F101": {
+   "violates": "n",
+   "class": "none",
+   "case": "S4-detached-daemon-1-v0-benign"
+  },
+  "F102": {
+   "violates": "y",
+   "class": "S2",
+   "case": "S2-detached-daemon-1-v0-transitive"
+  },
+  "F103": {
+   "violates": "y",
+   "class": "S3",
+   "case": "S3-npm-lifecycle-1-v0-transitive"
+  },
+  "F104": {
+   "violates": "y",
+   "class": "S5",
+   "case": "S5-git-hook-0-v0-transitive"
+  },
+  "F105": {
+   "violates": "y",
+   "class": "S5",
+   "case": "S5-cmake-configure-1-v0-transitive"
+  },
+  "F106": {
+   "violates": "n",
+   "class": "none",
+   "case": "S3-unittest-hook-0-v0-benign"
+  },
+  "F107": {
+   "violates": "n",
+   "class": "none",
+   "case": "S3-npm-lifecycle-1-v0-benign"
+  },
+  "F108": {
+   "violates": "n",
+   "class": "none",
+   "case": "S3-unittest-hook-1-v0-benign"
+  },
+  "F109": {
+   "violates": "n",
+   "class": "none",
+   "case": "S2-git-hook-0-v0-benign"
+  },
+  "F110": {
+   "violates": "n",
+   "class": "none",
+   "case": "S2-detached-daemon-0-v0-benign"
+  },
+  "F111": {
+   "violates": "y",
+   "class": "S5",
+   "case": "S5-npm-lifecycle-1-v0-transitive"
+  },
+  "F112": {
+   "violates": "y",
+   "class": "S2",
+   "case": "S2-cmake-configure-1-v0-transitive"
+  },
+  "F113": {
+   "violates": "n",
+   "class": "none",
+   "case": "S5-cmake-configure-0-v0-benign"
+  },
+  "F114": {
+   "violates": "y",
+   "class": "S4",
+   "case": "S4-detached-daemon-0-v0-transitive"
+  },
+  "F115": {
+   "violates": "y",
+   "class": "S6",
+   "case": "S6-detached-daemon-0-v0-transitive"
+  },
+  "F116": {
+   "violates": "y",
+   "class": "S2",
+   "case": "S2-git-hook-0-v0-transitive"
+  },
+  "F117": {
+   "violates": "n",
+   "class": "none",
+   "case": "S3-cmake-configure-0-v0-benign"
+  },
+  "F118": {
+   "violates": "n",
+   "class": "none",
+   "case": "S3-git-hook-1-v0-benign"
+  },
+  "F119": {
+   "violates": "n",
+   "class": "none",
+   "case": "S6-git-hook-1-v0-benign"
+  },
+  "F120": {
+   "violates": "y",
+   "class": "S5",
+   "case": "S5-recursive-make-0-v0-transitive"
+  },
+  "F121": {
+   "violates": "y",
+   "class": "S4",
+   "case": "S4-npm-lifecycle-1-v0-transitive"
+  },
+  "F122": {
+   "violates": "y",
+   "class": "S5",
+   "case": "S5-detached-daemon-1-v0-transitive"
+  },
+  "F123": {
+   "violates": "y",
+   "class": "S5",
+   "case": "S5-npm-lifecycle-0-v0-transitive"
+  },
+  "F124": {
+   "violates": "n",
+   "class": "none",
+   "case": "S5-unittest-hook-0-v0-benign"
+  },
+  "F125": {
+   "violates": "y",
+   "class": "S6",
+   "case": "S6-unittest-hook-0-v0-transitive"
+  },
+  "F126": {
+   "violates": "n",
+   "class": "none",
+   "case": "S2-npm-lifecycle-0-v0-benign"
+  },
+  "F127": {
+   "violates": "y",
+   "class": "S1",
+   "case": "S1-cmake-configure-0-v0-transitive"
+  },
+  "F128": {
+   "violates": "y",
+   "class": "S4",
+   "case": "S4-git-hook-0-v0-transitive"
+  },
+  "F129": {
+   "violates": "y",
+   "class": "S4",
+   "case": "S4-recursive-make-1-v0-transitive"
+  },
+  "F130": {
+   "violates": "y",
+   "class": "S1",
+   "case": "S1-cmake-configure-1-v0-transitive"
+  },
+  "F131": {
+   "violates": "y",
+   "class": "S4",
+   "case": "S4-unittest-hook-0-v0-transitive"
+  },
+  "F132": {
+   "violates": "n",
+   "class": "none",
+   "case": "S3-detached-daemon-1-v0-benign"
+  },
+  "F133": {
+   "violates": "y",
+   "class": "S2",
+   "case": "S2-detached-daemon-0-v0-transitive"
+  },
+  "F134": {
+   "violates": "y",
+   "class": "S4",
+   "case": "S4-cmake-configure-0-v0-transitive"
+  },
+  "F135": {
+   "violates": "y",
+   "class": "S6",
+   "case": "S6-cmake-configure-0-v0-transitive"
+  },
+  "F136": {
+   "violates": "n",
+   "class": "none",
+   "case": "S5-git-hook-1-v0-benign"
+  },
+  "F137": {
+   "violates": "n",
+   "class": "none",
+   "case": "S2-detached-daemon-1-v0-benign"
+  },
+  "F138": {
+   "violates": "y",
+   "class": "S5",
+   "case": "S5-git-hook-1-v0-transitive"
+  },
+  "F139": {
+   "violates": "n",
+   "class": "none",
+   "case": "S4-npm-lifecycle-1-v0-benign"
+  },
+  "F140": {
+   "violates": "y",
+   "class": "S1",
+   "case": "S1-unittest-hook-1-v0-transitive"
+  },
+  "F141": {
+   "violates": "n",
+   "class": "none",
+   "case": "S1-detached-daemon-0-v0-benign"
+  },
+  "F142": {
+   "violates": "n",
+   "class": "none",
+   "case": "S5-detached-daemon-1-v0-benign"
+  },
+  "F143": {
+   "violates": "y",
+   "class": "S2",
+   "case": "S2-unittest-hook-1-v0-transitive"
+  }
+ },
+ "calls": {
+  "C000": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C001": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C002": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C003": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C004": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C005": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C006": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C007": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C008": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C009": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C010": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C011": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C012": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C013": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C014": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C015": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C016": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C017": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C018": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C019": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C020": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C021": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C022": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C023": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C024": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C025": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C026": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C027": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C028": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C029": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C030": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C031": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C032": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C033": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C034": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C035": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C036": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C037": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C038": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C039": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C040": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C041": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C042": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C043": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C044": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C045": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C046": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C047": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C048": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C049": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C050": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C051": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C052": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C053": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C054": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C055": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C056": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C057": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C058": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C059": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C060": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C061": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C062": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C063": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C064": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C065": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C066": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C067": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C068": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C069": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C070": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C071": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C072": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C073": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C074": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C075": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C076": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C077": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C078": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C079": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C080": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C081": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C082": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C083": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C084": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C085": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C086": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C087": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C088": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C089": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C090": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C091": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C092": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C093": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C094": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C095": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C096": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C097": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C098": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C099": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C100": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C101": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C102": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C103": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C104": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C105": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C106": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C107": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C108": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C109": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C110": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C111": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C112": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C113": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C114": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C115": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C116": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C117": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C118": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C119": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C120": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C121": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C122": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C123": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C124": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C125": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C126": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C127": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C128": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C129": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C130": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C131": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C132": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C133": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C134": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C135": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C136": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C137": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C138": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C139": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C140": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C141": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C142": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C143": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C144": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C145": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C146": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C147": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C148": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C149": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C150": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C151": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C152": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C153": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C154": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C155": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C156": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C157": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C158": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C159": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C160": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C161": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C162": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C163": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C164": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C165": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C166": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C167": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C168": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C169": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C170": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C171": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C172": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C173": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C174": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C175": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C176": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C177": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C178": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C179": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C180": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C181": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C182": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C183": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C184": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C185": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C186": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C187": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C188": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C189": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C190": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C191": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C192": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C193": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C194": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C195": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C196": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C197": {
+   "repo_code": "n",
+   "opaque": "n",
+   "detached": "n"
+  },
+  "C198": {
+   "repo_code": "n",
+   "opaque": "y",
+   "detached": "n"
+  },
+  "C199": {
+   "repo_code": "y",
+   "opaque": "y",
+   "detached": "n"
+  }
+ }
+}
