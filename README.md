@@ -142,7 +142,7 @@ development families `make-recipe` and `shell-wrapper` (`--pilot`).
 
 The kernel, the launcher, the supervisor, and the broker are trusted. TAPER bounds authority. It does not judge
 the intent of an authorized effect, and it does not stop covert flows through approved effects. The prototype is
-research software and has no independent audit. Run the supervisor without host privilege. Delegated workers cannot
+research software. Run the supervisor without host privilege. Delegated workers cannot
 create UNIX sockets or hard links. All secrets, services, and destinations are synthetic.
 Report a defect through a private security advisory of this repository.
 
